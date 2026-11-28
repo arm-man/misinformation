@@ -36,18 +36,19 @@ export default async function SessionPage({ params, searchParams }: {
   const skipped = questions.filter((question) => question.guess === 0).length;
   const incorrect = questions.length - correct - skipped;
   const saved = (await searchParams).emailSaved === "1";
-  return <><PublicHeader /><main className={styles.main}>
-    <span className={styles.eyebrow}>Examination complete</span>
-    <h1 className={styles.title}>{session.title}</h1>
-    <p className={styles.lead}>Your examination ended on {new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(session.completed_at)}.</p>
-    <div className={styles.stats} aria-label="Results summary">
-      <div className={styles.stat}><strong>{correct}</strong><span>Correct</span></div>
-      <div className={styles.stat}><strong>{incorrect}</strong><span>Incorrect</span></div>
-      <div className={styles.stat}><strong>{skipped}</strong><span>Skipped</span></div>
-    </div>
-    <section aria-labelledby="results-title">
-      <h2 id="results-title" className={styles.sectionTitle}>Your answers</h2>
-      <div className={styles.tableWrap}><table className={styles.table}>
+  return <><PublicHeader /><main className={`${styles.main} ${sessionStyles.examinationMain}`}>
+    <section className={`${sessionStyles.summaryCard} ${sessionStyles.resultsSummary}`} aria-labelledby="results-subject">
+      <span className={`${styles.eyebrow} ${sessionStyles.resultsEyebrow}`}>Examination complete</span>
+      <h1 id="results-subject" className={sessionStyles.resultsTitle}>{session.title}</h1>
+      <dl className={sessionStyles.resultsStats}>
+        <div><dt>Correct</dt><dd>{correct}</dd></div>
+        <div><dt>Incorrect</dt><dd className={sessionStyles.incorrectCount}>{incorrect}</dd></div>
+        <div><dt>Skipped</dt><dd>{skipped}</dd></div>
+      </dl>
+      <p className={sessionStyles.resultsDate}>Completed on {new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(session.completed_at)}.</p>
+    </section>
+    <section aria-label="Examination answers">
+      <div className={styles.tableWrap}><table className={`${styles.table} ${sessionStyles.resultsTable}`}>
         <thead><tr><th>Question</th><th>Answer</th><th>Guess</th></tr></thead>
         <tbody>{questions.map((question) => {
           const href = `/sessions/${session.id}/questions/${question.id}`;
@@ -67,6 +68,6 @@ export default async function SessionPage({ params, searchParams }: {
       <Link className={styles.button} href="/feedback">Give feedback</Link>
     </section>
     {saved && <p className={styles.success} role="status">Your email has been saved. We’ll notify you when new subjects are available.</p>}
-    {!student.email && <EmailForm returnTo={`/sessions/${session.id}`} />}
+    {!student.email && <EmailForm returnTo={`/sessions/${session.id}`} showEyebrow={false} />}
   </main></>;
 }

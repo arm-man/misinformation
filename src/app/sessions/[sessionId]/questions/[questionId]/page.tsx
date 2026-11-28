@@ -26,27 +26,38 @@ export default async function QuestionPage({ params }: {
   const question = await withPublicPageLogging("Loading Question details failed", () => loadQuestionDetail(session.id, Number(questionId)));
   if (!question) notFound();
 
-  return <><PublicHeader /><main className={styles.main}>
-    <Link className={styles.back} href={`/sessions/${sessionId}`}>Back to results</Link>
+  return <><PublicHeader /><main className={`${styles.main} ${styles.questionMain}`}>
+    <nav aria-label="Results navigation">
+      <Link className={styles.back} href={`/sessions/${sessionId}`}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+          <path d="m12 5-7 7 7 7M5 12h14" />
+        </svg>
+        Back to results
+      </Link>
+    </nav>
     <span className={styles.questionSubject}>{session.title}</span>
     <h1 className={styles.questionTitle}>{question.text}</h1>
-    <div className={styles.stats}>
-      <div className={styles.stat}><span>Answer</span><strong className={styles.answerText}>{question.answer}</strong></div>
-      <div className={styles.stat}><span>Your guess</span><strong className={styles.answerText}>{question.guess}</strong></div>
+    <div className={styles.answerSummary}>
+      <div className={`${styles.stat} ${styles.answerBox} ${styles.correctAnswer}`}><span>Correct answer</span><strong className={styles.answerText}>{question.answer}</strong></div>
+      <div className={`${styles.stat} ${styles.answerBox} ${question.isCorrect ? styles.correctAnswer : question.isIncorrect ? styles.incorrect : ""}`}><span>Your answer</span><strong className={styles.answerText}>{question.guess}</strong></div>
     </div>
+    <hr className={styles.editorialDivider} />
+    <div className={styles.editorialContent}>
+      <section aria-labelledby="explanation-heading">
+        <h2 id="explanation-heading" className={styles.sectionTitle}>Explanation</h2>
+        <p className={styles.prose}><MarkdownLinks text={question.explanation} /></p>
+      </section>
+      <section aria-labelledby="why-it-spreads-heading">
+        <h2 id="why-it-spreads-heading" className={styles.sectionTitle}>Why it spreads</h2>
+        <p className={styles.prose}><MarkdownLinks text={question.whyItSpreads} /></p>
+      </section>
+      <section aria-labelledby="sources-heading">
+        <h2 id="sources-heading" className={styles.sectionTitle}>Sources</h2>
+        <p className={styles.prose}><MarkdownLinks text={question.sources} /></p>
+      </section>
+    </div>
+    <hr className={styles.editorialDivider} />
     <QuestionActions questionId={Number(questionId)} questionText={question.text} choices={question.choices} section="ai" />
-    <section className={styles.panel}>
-      <h2 className={styles.sectionTitle}>Why this is the answer</h2>
-      <p className={styles.prose}><MarkdownLinks text={question.explanation} /></p>
-    </section>
-    <section className={styles.panel}>
-      <h2 className={styles.sectionTitle}>Why this misconception spreads</h2>
-      <p className={styles.prose}><MarkdownLinks text={question.whyItSpreads} /></p>
-    </section>
-    <section className={styles.panel}>
-      <h2 className={styles.sectionTitle}>Sources</h2>
-      <p className={styles.prose}><MarkdownLinks text={question.sources} /></p>
-    </section>
     <QuestionActions questionId={Number(questionId)} questionText={question.text} choices={question.choices} section="feedback" />
   </main></>;
 }

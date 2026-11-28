@@ -35,7 +35,7 @@ export default function QuestionActions({ questionId, questionText, choices, sec
       setCopiedProvider(name);
       setError("");
     } catch {
-      setError("Could not copy the question. Please use Copy question, then paste it into the AI website.");
+      setError("Could not copy the question. Please use Copy, then paste it into the AI website.");
     }
   }
 
@@ -60,14 +60,20 @@ export default function QuestionActions({ questionId, questionText, choices, sec
 
   return <>
     {section === "ai" && <section className={styles.panel}>
-      <h2 className={styles.sectionTitle}>Ask AI about this question</h2>
+      <h2 className={styles.sectionTitle}>Ask AI</h2>
       <div className={styles.aiButtons}>
         <button className={styles.secondaryButton} type="button" onClick={() => openProvider("ChatGPT", "https://chatgpt.com/", true)}>ChatGPT</button>
         <button className={styles.secondaryButton} type="button" onClick={() => openProvider("Gemini", "https://gemini.google.com/app", false)}>Gemini</button>
         <button className={styles.secondaryButton} type="button" onClick={() => openProvider("Claude", "https://claude.ai/new", false)}>Claude</button>
         <button className={styles.secondaryButton} type="button" onClick={() => openProvider("Grok", "https://grok.com/", false)}>Grok</button>
         <button className={styles.secondaryButton} type="button" onClick={() => openProvider("Perplexity", "https://www.perplexity.ai/", false)}>Perplexity</button>
-        <button className={styles.secondaryButton} type="button" onClick={copyQuestion}>{copied ? "Question copied" : "Copy question"}</button>
+        <button className={`${styles.secondaryButton} ${styles.copyButton}`} type="button" onClick={copyQuestion} title="Copy question and choices">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3" />
+          </svg>
+          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        </button>
       </div>
       {copiedProvider && <p className={styles.success} role="status">Question copied. Paste it into {copiedProvider}.</p>}
     </section>}

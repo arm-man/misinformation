@@ -110,7 +110,10 @@ The Session end screen will display:
 - Confirmation that the Session has ended.
 - Show the Session's Subject and completion date.
 - Show the Session results: Number of questions correct, number of questions incorrect, and the number of questions Skipped.
+  - Inside a single summary container, show "Examination complete", the Subject, then Correct, Incorrect, and Skipped in three equal columns that remain in one row on narrow displays, followed by the completion date. Display the Incorrect count in red.
+  - Omit the visible "Your answers" heading above the results table and "Stay connected" heading above the email section on this page.
 - Show a table with the following columns: Question, Answer, Guess. The table is sorted by the Question order stored in session_questions.
+  - On narrow displays, constrain the column widths and wrap the full cell text to reduce horizontal scrolling. Retain horizontal scrolling when needed; do not truncate answers or guesses.
   - The Question column will be a shortened version of the Question to prevent horizontal scrolling on narrow displays such as mobile devices, e.g. "Top 1% share of income tax" on the question about taxes.
   - If the Question was Skipped, the Guess cell will be populated with 'Skipped'.
   - The row will be highlighted in light red if the Guess was incorrect.
@@ -126,13 +129,18 @@ The Session end screen will display:
 
 Preserve the session context when opening a Question page so it displays the correct Guess.
 The Question page will have the following content:
+- A compact "Back to results" navigation link with a left arrow and no default underline, returning to the Session Complete page.
 - Question, Answer, and Guess.
-- A pane titled "Ask AI about this question" with buttons for ChatGPT, Gemini, Claude, Grok, and Perplexity.
+  - Label the Answer and Guess boxes "Correct answer" and "Your answer". Use larger answer text and compact padding. Short answers share a row with equal-width boxes when they fit, while longer answers may wrap into separate rows. The boxes fill each available row.
+  - Always highlight "Correct answer" in muted green. Highlight "Your answer" in the same muted green when the Guess is correct, or muted red when incorrect. Skipped or unanswered Questions retain the neutral background.
+- A pane titled "Ask AI" with buttons for ChatGPT, Gemini, Claude, Grok, and Perplexity.
+  - Place this pane after Sources and before Question feedback.
   - Clicking one of the buttons redirects to the associated website and pre-populates the question.
   - If a provider has no confirmed prompt-prefill link, copy the Question, open that provider, and display a "Question copied" message.
   - Have a button to copy the Question for AI websites that do not allow pre-populating the question.
-- A pane providing an explanation of the Answer.
-- A pane titled "Why this misconception spreads" with a paragraph about why people may have been misled.
+    - Label the button "Copy" with an overlapping-pages icon, and show "Copied" after copying.
+- A pane titled "Explanation" providing an explanation of the Answer.
+- A pane titled "Why it spreads" with a paragraph about why people may have been misled.
 - A pane showing the sources used for the Question.
 - A question feedback area containing an on/off slider to report an issue with this question.
   - When set to 'on' a text area appears along with a Submit button.

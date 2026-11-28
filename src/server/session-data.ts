@@ -68,6 +68,8 @@ export async function loadQuestionDetail(sessionId: number, questionId: number) 
   return {
     text: row.question_text, answer: choices[row.answer - 1],
     guess: row.choice === 0 ? "Skipped" : row.choice === null ? "Not answered" : choices[row.choice - 1],
+    isCorrect: row.choice === row.answer,
+    isIncorrect: row.choice !== null && row.choice !== 0 && row.choice !== row.answer,
     choices: choices.filter((choice): choice is string => choice !== null),
     explanation: row.explanation, whyItSpreads: row.why_it_spreads, sources: row.sources,
   };

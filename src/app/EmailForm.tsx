@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { isValidEmail, MAX_EMAIL_LENGTH } from "@/lib/email";
 import styles from "./page.module.css";
 
-export default function EmailForm({ returnTo = "/" }: { returnTo?: string }) {
+export default function EmailForm({ returnTo = "/", showEyebrow = true }: { returnTo?: string; showEyebrow?: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [pending, setPending] = useState(false);
@@ -33,7 +33,7 @@ export default function EmailForm({ returnTo = "/" }: { returnTo?: string }) {
 
   return <section className={`${styles.emailSection} ${returnTo !== "/" ? styles.emailCompact : ""}`} aria-labelledby="email-title">
     <div>
-      <span className={styles.eyebrow}>Stay connected</span>
+      {showEyebrow && <span className={styles.eyebrow}>Stay connected</span>}
       <h2 id="email-title">Save your results</h2>
       <p>Enter your email address to save your results and receive a notification when new examinations are available.</p>
     </div>
