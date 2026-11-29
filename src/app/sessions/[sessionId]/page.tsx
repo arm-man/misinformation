@@ -8,6 +8,7 @@ import { loadExaminationQuestions, loadResultQuestions, loadSession } from "@/se
 import { withPublicPageLogging } from "@/server/public-log";
 import { findStudent, STUDENT_COOKIE_NAME } from "@/server/students";
 import Examination from "./Examination";
+import ExaminationGuidelines from "./ExaminationGuidelines";
 import sessionStyles from "./session.module.css";
 
 export const runtime = "nodejs";
@@ -25,6 +26,12 @@ export default async function SessionPage({ params, searchParams }: {
   if (!session || session.student_id !== student.id) notFound();
 
   if (session.completed_at === null) {
+    // Keep the acknowledgement separate from Question loading, including on resumed Sessions.
+    if (!student.guidelines_read) {
+      return <><PublicHeader /><main className={`${styles.main} ${sessionStyles.examinationMain}`}>
+        <ExaminationGuidelines />
+      </main></>;
+    }
     const questions = await withPublicPageLogging("Loading examination Questions failed", () => loadExaminationQuestions(session.id));
     return <><PublicHeader /><main className={`${styles.main} ${sessionStyles.examinationMain}`}>
       <Examination sessionId={session.id} title={session.title} initialQuestions={questions} />

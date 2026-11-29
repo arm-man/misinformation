@@ -73,6 +73,9 @@ These values should be defined in globals.css.
 ## Session Examination
 
 - The requesting Student must own the Session.
+- Whenever the Student visits an active Session Examination page and `students.guidelines_read` is false, show the question guidelines before showing any Questions, including when resuming a Session.
+  - Provide a **Continue** button. On click, save `guidelines_read = true` for the current Student, then display the examination. Disable the button while saving. If saving fails, keep the note visible, show a short error, and allow retrying.
+  - This acknowledgement applies across all Subjects and Sessions for the Student. Once saved, do not show the note again. Completed Session results do not require this acknowledgement.
 - A Question is associated with one Subject.
 - A Session is associated with one Student and one Subject.
 - When starting a Session, add a new entry to the session database table and add all of the Session's questions in random order to the session_questions table.

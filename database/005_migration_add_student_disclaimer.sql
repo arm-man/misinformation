@@ -1,0 +1,2 @@
+ALTER TABLE students
+ADD COLUMN guidelines_read BOOLEAN NOT NULL DEFAULT FALSE;

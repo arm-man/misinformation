@@ -221,7 +221,8 @@ This Student cookie is unrelated to Administration access and must never authori
 
 - Use the same URL, /sessions/{sessionId}, for an active examination and its completed results.
 - Read completed_at to determine which content to render.
-- For an active Session, load the assigned Questions in their stored order, Choices, saved Guesses, and progress.
+- For an active Session, check the current Student's `guidelines_read` before loading Questions. When false, render the guidelines acknowledgement defined in `Product.md` instead. Its Client Component calls the endpoint in `API.md` and uses `router.refresh()` only after saving succeeds.
+- After acknowledgement, load the assigned Questions in their stored order, Choices, saved Guesses, and progress.
 - Initially display the first Question without a Guess, or the last Question if all Questions have Guesses.
 - Do not send correct Answers, correctness indicators, explanations, or sources to the browser before completion, including in Client Component props.
 - For a completed Session, load the results and Answers in the stored Question order.

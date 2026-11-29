@@ -9,14 +9,11 @@ main.questionMain { padding-top: 4px; }
 .lead { color: var(--muted-text); line-height: 1.7; font-size: 1.08rem; max-width: 690px; }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 32px; margin: 30px 0; }
 .sectionTitle { font: 400 1.75rem Georgia, serif; margin: 0 0 16px; }
-.questionMain .panel { padding: 20px; margin: 22px 0; border-radius: 8px; line-height: 1.6; }
-.questionMain .sectionTitle { margin: 0 0 12px; }
+.questionMain .panel { padding: 20px; margin: 16px 0; border-radius: 8px; line-height: 1.6; }
+.questionMain .sectionTitle { margin: 0 0 12px; font-size: 1.5rem; }
 .questionMain .panel p { margin: 12px 0 0; line-height: 1.6; }
 .questionMain .panel > .prose { margin: 0; }
 .questionMain .aiButtons { margin-top: 0; }
-.editorialDivider { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
-.editorialContent { display: grid; gap: 24px; }
-.editorialContent .prose { max-width: 78ch; margin: 0; line-height: 1.6; }
 .button { min-height: 46px; border: 0; border-radius: 4px; background: var(--primary-blue); color: white; font: inherit; font-weight: 700; padding: 11px 20px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .button:hover:not(:disabled) { background: var(--primary-hover); }
 .button:disabled { opacity: .48; cursor: not-allowed; }
@@ -48,7 +45,7 @@ main.questionMain { padding-top: 4px; }
 /* Equal half-row bases keep paired boxes aligned; intrinsic minimums let longer answers wrap to a full row. */
 .stat.answerBox { flex: 1 1 calc(50% - 5px); max-width: 100%; min-width: fit-content; padding: 10px 14px; overflow-wrap: anywhere; }
 .stat.correctAnswer { background: #e8f1e9; }
-.answerBox .answerText { font-size: 1.5rem; line-height: 1.35; margin-top: 5px; }
+.answerBox .answerText { font-size: 1.3rem; line-height: 1.35; margin-top: 5px; }
 .stat span { color: var(--muted-text); font-size: .85rem; }
 .prose { line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 .feedbackArea { width: 100%; min-height: 170px; padding: 14px; border: 1px solid var(--border); border-radius: 4px; background: white; color: var(--foreground); font: inherit; line-height: 1.6; resize: vertical; }
@@ -59,8 +56,13 @@ main.questionMain { padding-top: 4px; }
 .toggleLabel input:checked::after { background: var(--primary-blue); transform: translateX(19px); }
 .toggleLabel input:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 3px; }
 .formAction { margin-top: 15px; }
-.aiButtons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.copyButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.aiButtons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.aiButtons .secondaryButton { padding-inline: 16px; }
+.copyButton { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+/* Reserve the longer label's width so copying cannot push the button onto a new row. */
+.copyLabel { display: inline-grid; text-align: center; }
+.copyLabel::before { content: "Copied"; visibility: hidden; grid-area: 1 / 1; }
+.copyLabel > span { grid-area: 1 / 1; }
 @media(max-width: 600px) { .main { padding-top: 30px; } .panel { padding: 22px; } .table { width: max-content; min-width: 100%; font-size: .85rem; } .table th { padding: 10px 9px; } .table td a { padding: 10px 9px; } }
 
 @media (min-width: 601px) {

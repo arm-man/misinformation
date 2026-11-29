@@ -41,22 +41,18 @@ export default async function QuestionPage({ params }: {
       <div className={`${styles.stat} ${styles.answerBox} ${styles.correctAnswer}`}><span>Correct answer</span><strong className={styles.answerText}>{question.answer}</strong></div>
       <div className={`${styles.stat} ${styles.answerBox} ${question.isCorrect ? styles.correctAnswer : question.isIncorrect ? styles.incorrect : ""}`}><span>Your answer</span><strong className={styles.answerText}>{question.guess}</strong></div>
     </div>
-    <hr className={styles.editorialDivider} />
-    <div className={styles.editorialContent}>
-      <section aria-labelledby="explanation-heading">
-        <h2 id="explanation-heading" className={styles.sectionTitle}>Explanation</h2>
-        <p className={styles.prose}><MarkdownLinks text={question.explanation} /></p>
-      </section>
-      <section aria-labelledby="why-it-spreads-heading">
-        <h2 id="why-it-spreads-heading" className={styles.sectionTitle}>Why it spreads</h2>
-        <p className={styles.prose}><MarkdownLinks text={question.whyItSpreads} /></p>
-      </section>
-      <section aria-labelledby="sources-heading">
-        <h2 id="sources-heading" className={styles.sectionTitle}>Sources</h2>
-        <p className={styles.prose}><MarkdownLinks text={question.sources} /></p>
-      </section>
-    </div>
-    <hr className={styles.editorialDivider} />
+    <section className={styles.panel} aria-labelledby="explanation-heading">
+      <h2 id="explanation-heading" className={styles.sectionTitle}>Explanation</h2>
+      <p className={styles.prose}><MarkdownLinks text={question.explanation} /></p>
+    </section>
+    <section className={styles.panel} aria-labelledby="why-it-spreads-heading">
+      <h2 id="why-it-spreads-heading" className={styles.sectionTitle}>Why it spreads</h2>
+      <p className={styles.prose}><MarkdownLinks text={question.whyItSpreads} /></p>
+    </section>
+    <section className={styles.panel} aria-labelledby="sources-heading">
+      <h2 id="sources-heading" className={styles.sectionTitle}>Sources</h2>
+      <p className={styles.prose}><MarkdownLinks text={question.sources} /></p>
+    </section>
     <QuestionActions questionId={Number(questionId)} questionText={question.text} choices={question.choices} section="ai" />
     <QuestionActions questionId={Number(questionId)} questionText={question.text} choices={question.choices} section="feedback" />
   </main></>;

@@ -72,7 +72,7 @@ export default function QuestionActions({ questionId, questionText, choices, sec
             <rect x="8" y="8" width="12" height="13" rx="2" />
             <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3" />
           </svg>
-          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+          <span className={styles.copyLabel} aria-live="polite"><span>{copied ? "Copied" : "Copy"}</span></span>
         </button>
       </div>
       {copiedProvider && <p className={styles.success} role="status">Question copied. Paste it into {copiedProvider}.</p>}

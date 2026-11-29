@@ -231,6 +231,26 @@ Expected errors:
 | --- | --- | --- |
 | `400` | `INVALID_EMAIL` | Email is malformed, is not a string, or exceeds 60 characters. |
 
+### Acknowledge examination guidelines
+
+```http
+POST /api/student/guidelines
+```
+
+Request: no body.
+
+Identify the existing Student from the cookie and set only that Student's `guidelines_read` to `true`. Do not create a Student or accept a Student identifier from the browser. Repeating the request is safe and leaves the value `true`.
+
+Success response — `200 OK` (no response body). After success, refresh the Session page to display the examination. On failure, keep the guidelines visible and allow retrying.
+
+Expected errors:
+
+| Status | Code | Condition |
+| --- | --- | --- |
+| `401` | `STUDENT_REQUIRED` | No valid current-Student cookie is present. |
+
+Unexpected failures use the common `500 INTERNAL_ERROR` response and best-effort server logging.
+
 ### Submit general feedback
 
 ```http

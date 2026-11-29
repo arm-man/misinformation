@@ -6,7 +6,7 @@ import { pool } from "./db";
 export const STUDENT_COOKIE_NAME = "misinformation_student";
 const STUDENT_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
-export type Student = { id: number; key: string; email: string | null };
+export type Student = { id: number; key: string; email: string | null; guidelines_read: boolean };
 
 export function studentCookieOptions(key: string) {
   return {
@@ -23,7 +23,7 @@ export function studentCookieOptions(key: string) {
 export async function findStudent(key: string | undefined): Promise<Student | null> {
   if (!key || !/^[0-9a-f]{16}$/.test(key)) return null;
   const result = await pool.query<Student>(
-    "SELECT id, key, email FROM students WHERE key = $1",
+    "SELECT id, key, email, guidelines_read FROM students WHERE key = $1",
     [key],
   );
   return result.rows[0] ?? null;
@@ -35,7 +35,7 @@ export async function createStudent(email: string | null = null): Promise<Studen
     const key = randomBytes(8).toString("hex");
     try {
       const result = await pool.query<Student>(
-        "INSERT INTO students (key, email) VALUES ($1, $2) RETURNING id, key, email",
+        "INSERT INTO students (key, email) VALUES ($1, $2) RETURNING id, key, email, guidelines_read",
         [key, email],
       );
       return result.rows[0];
@@ -54,4 +54,8 @@ function isKeyCollision(error: unknown): boolean {
 
 export async function saveStudentEmail(studentId: number, email: string): Promise<void> {
   await pool.query("UPDATE students SET email = $1 WHERE id = $2", [email, studentId]);
+}
+
+export async function acknowledgeStudentGuidelines(studentId: number): Promise<void> {
+  await pool.query("UPDATE students SET guidelines_read = true WHERE id = $1", [studentId]);
 }
