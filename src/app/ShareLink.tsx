@@ -25,11 +25,11 @@ export default function ShareLink({ afterEmail }: { afterEmail: boolean }) {
   return <section className={`${styles.shareSection} ${afterEmail ? styles.shareAfterEmail : ""}`} aria-labelledby="share-title">
     <div>
       <span className={styles.eyebrow}>Pass it along</span>
-      <h2 id="share-title">Enjoying this website? Share it with others.</h2>
-    </div>
-    <div className={styles.shareActions}>
-      <span className={styles.shareStatus} role="status" aria-live="polite">{message}</span>
-      <button className={styles.shareButton} type="button" onClick={copyLink}>Share</button>
+      <h2 id="share-title">How well would your friends do?</h2>
+      <div className={styles.shareActions}>
+        <button className={styles.shareButton} type="button" onClick={copyLink}>Share</button>
+        <span className={styles.shareStatus} role="status" aria-live="polite">{message}</span>
+      </div>
     </div>
   </section>;
 }

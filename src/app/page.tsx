@@ -66,11 +66,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
         <ShareLink afterEmail={!loadFailed && !hasEmail} />
 
         <section id="about" className={styles.about} aria-labelledby="about-title">
-          <div className={styles.aboutLabel}><span className={styles.eyebrow}>The reason behind this</span><div className={styles.aboutRule} /></div>
           <div className={styles.aboutCopy}>
+            <span className={styles.eyebrow}>The reason behind this</span>
             <h2 id="about-title">Truth takes a second look.</h2>
             <p>We encounter claims every day through conversations, headlines, and the media we trust. Some sound convincing because they fit what we already think. Others are repeated so often that we stop questioning them.</p>
-            <p>Misinformation Examination is a place to test those assumptions with questions about commonly held misconceptions, especially in politics and media. The goal is curiosity, not a score to define you.</p>
+            <p>Misinformation Examination is a place to test those assumptions with questions about commonly held misconceptions, especially in news and social media. The goal is curiosity, not a score to define you.</p>
             <p>You may have heard that emotions change minds and facts do not. We believe facts can change minds, especially when we take time to check the sources, consider the context, and question what we thought we knew. That is why every examination is an invitation to look again.</p>
           </div>
         </section>

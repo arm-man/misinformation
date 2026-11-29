@@ -35,7 +35,7 @@ export default function EmailForm({ returnTo = "/", showEyebrow = true }: { retu
     <div>
       {showEyebrow && <span className={styles.eyebrow}>Stay connected</span>}
       <h2 id="email-title">Save your results</h2>
-      <p>Enter your email address to save your results and receive a notification when new examinations are available.</p>
+      <p>Enter your email address to save your examination results.</p>
     </div>
     <div>
       <form className={styles.emailForm} onSubmit={submit}>
