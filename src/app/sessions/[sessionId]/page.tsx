@@ -52,7 +52,7 @@ export default async function SessionPage({ params, searchParams }: {
         <div><dt>Incorrect</dt><dd className={sessionStyles.incorrectCount}>{incorrect}</dd></div>
         <div><dt>Skipped</dt><dd>{skipped}</dd></div>
       </dl>
-      <p className={sessionStyles.resultsDate}>Completed on {new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(session.completed_at)}.</p>
+      <p className={sessionStyles.resultsDate}>Completed {new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(session.completed_at)}</p>
     </section>
     <section aria-label="Examination answers">
       <div className={styles.tableWrap}><table className={`${styles.table} ${sessionStyles.resultsTable}`}>
@@ -67,14 +67,18 @@ export default async function SessionPage({ params, searchParams }: {
             <td><Link href={href}>{guess}</Link></td>
           </tr>;
         })}</tbody>
+        <tfoot><tr><td colSpan={3} className={sessionStyles.resultsFooter}>
+          <em className={sessionStyles.resultsFooterWide}>Select any question to view its explanation and sources.</em>
+          <em className={sessionStyles.resultsFooterNarrow}>Select a question to review its explanation.</em>
+        </td></tr></tfoot>
       </table></div>
     </section>
-    <section className={styles.panel}>
-      <h2 className={styles.sectionTitle}>We would love to hear from you</h2>
-      <p className={styles.lead}>Tell us what you thought about this examination or suggest a topic for the future.</p>
-      <Link className={styles.button} href="/feedback">Give feedback</Link>
-    </section>
     {saved && <p className={styles.success} role="status">Your email has been saved. We’ll notify you when new subjects are available.</p>}
-    {!student.email && <EmailForm returnTo={`/sessions/${session.id}`} showEyebrow={false} />}
+    {!student.email && <EmailForm returnTo={`/sessions/${session.id}`} showEyebrow={false} variant="results" />}
+    <section className={`${styles.panel} ${sessionStyles.resultsFeedback}`}>
+      <h2 className={styles.sectionTitle}>Help us improve</h2>
+      <p className={styles.lead}>Share your thoughts on this examination or suggest a new topic.</p>
+      <div className={sessionStyles.resultsFeedbackAction}><Link className={styles.button} href="/feedback">Give feedback</Link></div>
+    </section>
   </main></>;
 }

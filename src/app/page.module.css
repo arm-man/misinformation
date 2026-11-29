@@ -42,6 +42,8 @@
 .actionError { margin: 16px 0 0; color: var(--error); }
 .emailSection { max-width: 1160px; margin: 36px auto; padding: 42px 50px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; background: var(--soft-accent); border-radius: 7px; }
 .emailCompact { margin: 28px 0; padding: 30px; }
+.emailSection.resultsEmail { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 0 16px #315a7829, 0 6px 18px #315a781a; padding-top: 14px; align-items: start; }
+.emailSection.resultsEmail h2 { margin-top: 0; font-size: 1.75rem; }
 /* Keep the landing pane compact, with slightly less space above its label. */
 .page .emailSection { padding: 23.3px 32.5px 27.3px; row-gap: 20px; }
 .page .emailSection h2 { font-size: 1.65rem; }
@@ -52,15 +54,18 @@
 .emailForm button { min-height: 48px; padding: 0 23px; border: 0; border-radius: 4px; background: var(--primary-blue); color: white; font: inherit; font-weight: 700; cursor: pointer; }
 .emailForm button:hover:not(:disabled) { background: var(--primary-hover); }
 .emailForm button:disabled { opacity: .45; cursor: not-allowed; }
+.emailSection .emailPrivacy { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-size: .78rem; line-height: 1.5; }
+.emailPrivacy svg { flex: none; }
 .emailMessage { margin-top: 12px !important; color: var(--error) !important; font-size: .9rem; }
 .shareSection { max-width: 1160px; margin: 24px auto 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .shareAfterEmail { margin-top: -8px; }
 .shareSection h2 { max-width: 680px; font: 400 1.65rem/1.2 Georgia, serif; letter-spacing: -.03em; }
-.shareActions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.shareActions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .shareButton { min-height: 48px; padding: 10px 23px; border: 0; border-radius: 4px; background: var(--primary-blue); color: white; font: inherit; font-weight: 700; cursor: pointer; }
 .shareButton:hover { background: var(--primary-hover); }
 .shareButton:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 3px; }
 .shareStatus { color: var(--primary-blue); font-weight: 700; }
+.shareStatus:empty { display: none; }
 .about { max-width: 1160px; margin: 0 auto; padding: 20px 0 40px; scroll-margin-top: 40px; }
 .about h2 { font-size: clamp(1.955rem, 3.145vw, 3.23rem); line-height: 1.15; }
 .page .emailSection h2, .shareSection h2, .about h2 { margin: 6px 0 8px; }
