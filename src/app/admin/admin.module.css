@@ -124,6 +124,17 @@
 .panel button.questionTitle:hover:not(:disabled) { background: var(--selection); }
 .actions { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
 
+.statistics { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+.statisticsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+  margin: 16px 0 0;
+}
+.statistic { padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.statistic dt { color: var(--muted-text); font-size: 0.93rem; }
+.statistic dd { margin: 8px 0 0; font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
 @media (max-width: 640px) {
   .panel button.questionTitle { min-height: 44px; }
   .header { align-items: flex-start; }

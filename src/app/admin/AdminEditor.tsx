@@ -63,6 +63,10 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
   const baseline = draftFrom(currentQuestion ?? EMPTY_QUESTION);
   const isDirty = hasChanges(draft, baseline);
   const isLocked = pending || isDirty || saveFailed;
+  const statistics = [
+    { label: "Total subjects", value: subjects.length },
+    { label: "Total questions", value: questionTitles.length },
+  ];
   const subjectGroups = subjects.map((subject) => ({
     subject,
     titles: questionTitles.filter((question) => question.subject_id === subject.id),
@@ -330,6 +334,20 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
               </div>
             </div>
           </form>
+        )}
+
+        {!subjectId && (
+          <section className={styles.statistics} aria-labelledby="admin-statistics">
+            <h2 id="admin-statistics">Statistics</h2>
+            <dl className={styles.statisticsGrid}>
+              {statistics.map(({ label, value }) => (
+                <div key={label} className={styles.statistic}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         )}
       </div>
     </main>
