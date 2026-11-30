@@ -8,9 +8,11 @@
 
 **Open a Question from results.** Verify the Question page shows the Answer, your Guess, the explanation, why the misconception spreads, and sources. Turn on issue reporting, verify **Submit** enables after five characters, and submit test feedback. Confirm the thank-you message appears.
 
-**Submit general feedback as a Guest.** Follow the feedback link from results. With no email saved, verify Enter inserts a newline and **Submit Anonymously** shows a thank-you message.
+**Submit general feedback as a Guest.** Follow the feedback link from results. With no email saved, verify Enter inserts a newline and the centered **Submit anonymously** button shows a thank-you message.
 
 **Open feedback directly.** In a fresh browser profile, open `/feedback` and submit valid feedback. Verify a Guest cookie is set, the thank-you message appears, and fewer than five non-whitespace characters cannot be submitted.
+
+**Check the combined feedback form.** Verify feedback appears before the optional email field with one submission button and no nested panes or separate "Give feedback" title. A blank email permits anonymous submission; a malformed email blocks submission. Submit valid feedback with a valid test email and confirm both are saved against the same Student. Verify a returning Student with a saved email sees no email field. Check "Go back" remains below the form and thank-you message, returns to the originating results, and returns home for a direct visit. At phone width, verify fields fit and labels, focus indicators, and buttons remain usable. On a failed save, verify the draft is preserved and retry remains available.
 
 **Save an email from results.** As a Guest, verify invalid input leaves **Submit** disabled. Save a valid test email, check the confirmation, and reload in the same browser. Verify the results are still available and the Guest email form no longer appears.
 

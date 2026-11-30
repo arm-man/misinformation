@@ -269,7 +269,8 @@ Request body:
 Server behavior:
 
 - Validate that feedback >= 5 characters.
-- Save the feedback in the database.
+- Accept an optional `email` string, validated using the same format and 60-character limit as the email endpoint. Omitted or blank email leaves the stored email unchanged.
+- Save the feedback in the database. When an email is supplied, save it against the current Student in the same transaction as the feedback.
 - Log the event.
 
 Success response — `200 OK` (no response body):
@@ -279,6 +280,7 @@ Expected errors:
 | Status | Code | Condition |
 | --- | --- | --- |
 | `400` | `INVALID_FEEDBACK` | `message` is not a string or has fewer than five non-whitespace characters after trimming. |
+| `400` | `INVALID_EMAIL` | Supplied email is not a string, or is nonblank and malformed or exceeds 60 characters. |
 
 ### Submit question feedback
 

@@ -1,26 +1,24 @@
 import { cookies } from "next/headers";
 import PublicHeader from "@/app/PublicHeader";
-import EmailForm from "@/app/EmailForm";
 import styles from "@/app/public.module.css";
 import { findStudent, STUDENT_COOKIE_NAME } from "@/server/students";
 import { withPublicPageLogging } from "@/server/public-log";
 import FeedbackForm from "./FeedbackForm";
+import feedbackStyles from "./feedback.module.css";
 
 export const runtime = "nodejs";
 
-export default async function FeedbackPage({ searchParams }: { searchParams: Promise<{ emailSaved?: string }> }) {
+export default async function FeedbackPage({ searchParams }: { searchParams: Promise<{ returnTo?: string | string[] }> }) {
   const key = (await cookies()).get(STUDENT_COOKIE_NAME)?.value;
   const student = await withPublicPageLogging("Loading Feedback identity failed", () => findStudent(key));
-  const saved = (await searchParams).emailSaved === "1";
-  return <><PublicHeader /><main className={styles.main}>
-    <span className={styles.eyebrow}>Your thoughts matter</span>
-    <h1 className={styles.title}>Give feedback</h1>
-    <p className={styles.lead}>We would love to hear what worked, what could be clearer, or what you would like to examine next.</p>
-    {saved && student?.email && <p className={styles.success} role="status">Your email has been saved. We’ll notify you when new subjects are available.</p>}
-    {!student?.email && <div className={styles.panel}>
-      <p className={styles.muted}>Add an email address to receive a response about your feedback.</p>
-      <EmailForm returnTo="/feedback" />
-    </div>}
-    <FeedbackForm isGuest={!student?.email} />
+  const { returnTo: requestedReturnTo } = await searchParams;
+  // Only return to a results route; a direct visit falls back to the Landing Page.
+  const returnTo = typeof requestedReturnTo === "string" && /^\/sessions\/[1-9]\d*$/.test(requestedReturnTo) ? requestedReturnTo : "/";
+  return <><PublicHeader /><main className={`${styles.main} ${feedbackStyles.main}`}>
+    <div className={feedbackStyles.content}>
+      <h1 className={`${styles.eyebrow} ${feedbackStyles.heading}`}>Your thoughts matter</h1>
+      <p className={`${styles.lead} ${feedbackStyles.intro}`}>Help us improve the examination. Share what worked, what could be clearer, or what topics you would like to see next.</p>
+      <FeedbackForm isGuest={!student?.email} returnTo={returnTo} />
+    </div>
   </main></>;
 }

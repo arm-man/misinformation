@@ -1,0 +1,20 @@
+main.main { padding-top: 8px; padding-bottom: 48px; }
+.content { max-width: 760px; }
+.heading { margin: 0; line-height: 1.5; }
+.intro { margin: 6.8px 0 12px; line-height: 1.35; }
+form.form { display: grid; gap: 16px; margin: 0; padding-block: 18px; }
+.field { display: grid; gap: 6px; }
+.label { font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.optional { color: var(--muted-text); font-weight: 400; }
+textarea.message { min-height: 180px; }
+.email { width: 100%; max-width: 420px; min-height: 46px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 4px; background: white; color: var(--foreground); font: inherit; }
+.message::placeholder, .email::placeholder { color: var(--muted-text); opacity: 1; }
+.message:focus-visible, .email:focus-visible, .form button:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 3px; }
+.hint { margin: 0; color: var(--muted-text); font-size: .875rem; line-height: 1.5; }
+.action { text-align: center; }
+.navigation { margin-top: 16px; }
+.navigation a { margin-bottom: 0; }
+@media (max-width: 600px) {
+  textarea.message { min-height: 160px; }
+  .email { max-width: none; }
+}

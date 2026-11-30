@@ -2,8 +2,25 @@ import "server-only";
 
 import { pool } from "./db";
 
-export async function saveGeneralFeedback(studentId: number, message: string): Promise<void> {
-  await pool.query("INSERT INTO general_feedback (student_id, feedback) VALUES ($1, $2)", [studentId, message]);
+export async function saveGeneralFeedback(studentId: number, message: string, email?: string): Promise<void> {
+  if (!email) {
+    await pool.query("INSERT INTO general_feedback (student_id, feedback) VALUES ($1, $2)", [studentId, message]);
+    return;
+  }
+
+  // Save contact details and feedback together so a failed submission cannot save only the email.
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query("UPDATE students SET email = $1 WHERE id = $2", [email, studentId]);
+    await client.query("INSERT INTO general_feedback (student_id, feedback) VALUES ($1, $2)", [studentId, message]);
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 export async function canGiveQuestionFeedback(studentId: number, questionId: number): Promise<boolean> {

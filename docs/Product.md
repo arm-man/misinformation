@@ -158,14 +158,17 @@ The Question page will have the following content:
 If feedback is submitted without a Student cookie, create a Guest and set the Student cookie.
 
 The Feedback page will have the following content:
-- A section to enter an email address if the Key is associated with a Guest.
-  - Display a note: "Add an email address to receive a response about your feedback."
-- A text area to enter the feedback along with a submission button.
-  - If the Student is a Guest, the submission button's title shall be "Submit Anonymously", otherwise the submission button's title shall be "Submit"
+- Eyebrow text and a brief introduction.
+- One pane encompassing the feedback form, with the feedback text area followed by an optional email field for Guests. Keep the introduction and "Go back" button outside the pane.
+  - Use subtle placeholders: "Share your thoughts or suggestions..." for feedback and "name@example.com" for email, retaining visible field labels.
+  - Display a note below the email field: "Add an email address to receive feedback on your question or topic suggestion."
+  - Save a supplied email and the feedback together. Leaving the email blank keeps the Student a Guest.
+  - Center the submission button. If the Student is a Guest and no email is entered, the submission button's title shall be "Submit anonymously", otherwise the submission button's title shall be "Submit".
   - Let Enter insert a newline in feedback text area rather than act as clicking the Submit button.
   - When the Submit button is clicked:
-- Record the feedback in the general_feedback table of the database.
-- Display a note saying thank you for the feedback.
+    - Record the feedback in the general_feedback table of the database.
+    - Display a note saying thank you for the feedback.
+- A "Go back" navigation button at the bottom, including after submission, using the same compact styling and left arrow as the Question page's "Back to results" link. Return to the originating Session results, or the Landing Page for direct visits.
 
 ## Log and Feedback Notification
 

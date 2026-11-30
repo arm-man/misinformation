@@ -78,7 +78,7 @@ export default async function SessionPage({ params, searchParams }: {
     <section className={`${styles.panel} ${sessionStyles.resultsFeedback}`}>
       <h2 className={styles.sectionTitle}>Help us improve</h2>
       <p className={styles.lead}>Share your thoughts on this examination or suggest a new topic.</p>
-      <div className={sessionStyles.resultsFeedbackAction}><Link className={styles.button} href="/feedback">Give feedback</Link></div>
+      <div className={sessionStyles.resultsFeedbackAction}><Link className={styles.button} href={`/feedback?returnTo=${encodeURIComponent(`/sessions/${session.id}`)}`}>Give feedback</Link></div>
     </section>
   </main></>;
 }
