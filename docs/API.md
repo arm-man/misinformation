@@ -326,7 +326,7 @@ These endpoints use the separate Administration cookie described in `Architectur
 
 The protected Administration page initially loads the Subject list without selecting a Subject or loading a Question form. The list includes inactive Subjects and Subjects without Questions, with `id`, `title`, and `is_active` for each Subject. After dropdown selection, load the Subject's Questions with a server-side data function, including inactive Questions and ordering them by ascending `id`; display the last Question in that order, or a blank new-Question form if the list is empty. If the selector fetches a different Subject without a full page load, use `GET /api/admin/subjects/{subjectId}/questions` with the same authorization check. Return the Subject's Questions with every `questions` column, or an empty array; return `404` with `SUBJECT_NOT_FOUND` if the Subject does not exist.
 
-The same authorized page load retrieves only `id`, `subject_id`, and `short_title` for the initial directory described in `Product.md`; no additional HTTP endpoint is needed. Selecting a directory title uses the existing GET endpoint above and opens the matching Question instead of the last one.
+The same authorized page load retrieves only `id`, `subject_id`, `short_title`, `is_active`, and `political_leaning` for the initial directory described in `Product.md`; no additional HTTP endpoint is needed. Selecting a directory title uses the existing GET endpoint above and opens the matching Question instead of the last one.
 
 ### Update Subject activation
 
@@ -337,6 +337,8 @@ The directory checkbox calls this endpoint immediately on change. The browser ke
 ### Create a Question
 
 `POST /api/admin/subjects/{subjectId}/questions` accepts `short_title`, `question_text`, `choice1`, `choice2`, optional `choice3` and `choice4`, `answer`, `explanation`, `why_it_spreads`, `sources`, and `is_active`. The new-Question form initializes `is_active` to `true`; the request sends its current boolean value, including when the Administrator unchecks it. The Subject comes only from the URL; the server generates `id`. Validate the required content and database constraints in `Database.md` before insertion. Return `201` with the created Question, including its generated `id` and `subject_id`. Return `400` with `INVALID_QUESTION` for incomplete or invalid data, or `404` with `SUBJECT_NOT_FOUND` for an unknown Subject.
+
+Question creation and updates also require numeric `political_leaning`: -1 (Blue), 0 (Neutral), or 1 (Red). Reject missing values, other types, or other numbers with `400 INVALID_QUESTION`. The new-Question form defaults this field to `0`. Authorized Question responses include the saved value; public responses are unchanged.
 
 ### Update a Question
 

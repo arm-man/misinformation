@@ -4,7 +4,7 @@ import type { Question, QuestionInput, QuestionTitle, Subject } from "@/lib/admi
 import { pool } from "./db";
 
 const QUESTION_COLUMNS = `id, subject_id, short_title, question_text, choice1, choice2,
-  choice3, choice4, answer, explanation, why_it_spreads, sources, is_active`;
+  choice3, choice4, answer, explanation, why_it_spreads, sources, is_active, political_leaning`;
 
 function toQuestion(row: Question): Question {
   return {
@@ -21,6 +21,7 @@ function toQuestion(row: Question): Question {
     why_it_spreads: row.why_it_spreads,
     sources: row.sources,
     is_active: row.is_active,
+    political_leaning: row.political_leaning,
   };
 }
 
@@ -39,10 +40,11 @@ export async function updateAdminSubjectActive(subjectId: number, isActive: bool
 
 export async function getAdminQuestionTitles(): Promise<QuestionTitle[]> {
   const result = await pool.query<QuestionTitle>(
-    "SELECT id, subject_id, short_title FROM questions ORDER BY id ASC",
+    "SELECT id, subject_id, short_title, is_active, political_leaning FROM questions ORDER BY id ASC",
   );
   return result.rows.map((row) => ({
     id: row.id, subject_id: row.subject_id, short_title: row.short_title,
+    is_active: row.is_active, political_leaning: row.political_leaning,
   }));
 }
 
@@ -63,15 +65,15 @@ function questionValues(input: QuestionInput): (string | number | boolean | null
   return [
     input.short_title, input.question_text, input.choice1, input.choice2,
     input.choice3, input.choice4, input.answer, input.explanation,
-    input.why_it_spreads, input.sources, input.is_active,
+    input.why_it_spreads, input.sources, input.is_active, input.political_leaning,
   ];
 }
 
 export async function createAdminQuestion(subjectId: number, input: QuestionInput): Promise<Question | null> {
   const result = await pool.query<Question>(
     `INSERT INTO questions (subject_id, short_title, question_text, choice1, choice2,
-      choice3, choice4, answer, explanation, why_it_spreads, sources, is_active)
-     SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12
+      choice3, choice4, answer, explanation, why_it_spreads, sources, is_active, political_leaning)
+     SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13
      WHERE EXISTS (SELECT 1 FROM subjects WHERE id = $1)
      RETURNING ${QUESTION_COLUMNS}`,
     [subjectId, ...questionValues(input)],
@@ -83,7 +85,8 @@ export async function updateAdminQuestion(questionId: number, input: QuestionInp
   const result = await pool.query<Question>(
     `UPDATE questions SET short_title = $2, question_text = $3, choice1 = $4,
       choice2 = $5, choice3 = $6, choice4 = $7, answer = $8,
-      explanation = $9, why_it_spreads = $10, sources = $11, is_active = $12
+      explanation = $9, why_it_spreads = $10, sources = $11, is_active = $12,
+      political_leaning = $13
      WHERE id = $1 RETURNING ${QUESTION_COLUMNS}`,
     [questionId, ...questionValues(input)],
   );

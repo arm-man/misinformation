@@ -102,6 +102,16 @@
 .subjectHeading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 6px; }
 .subjectHeading h2 { margin: 0; overflow-wrap: anywhere; min-width: 0; }
 .questionCount { color: var(--muted-text); font-size: 0.85em; font-weight: 400; }
+.leaningBlue { color: var(--primary-blue); }
+.leaningNeutral { color: var(--muted-text); }
+.leaningRed { color: var(--error); }
+.leaningBox {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  border-radius: 2px;
+}
 .subjectHeading .checkboxRow { min-height: 44px; flex-wrap: wrap; }
 .subjectHeading label { cursor: pointer; }
 .subjectHeading input:disabled + label { cursor: not-allowed; }
@@ -109,6 +119,9 @@
 .questionList { list-style: none; margin: 0; padding: 0; }
 .questionList li + li { border-top: 1px solid var(--border); }
 .panel button.questionTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
   min-height: 32px;
   padding: 4px 12px;
@@ -122,6 +135,7 @@
   overflow-wrap: anywhere;
 }
 .panel button.questionTitle:hover:not(:disabled) { background: var(--selection); }
+.panel button.inactiveQuestionTitle { text-decoration: line-through; }
 .actions { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
 
 .statistics { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }

@@ -1,13 +1,20 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type { Question, QuestionInput, QuestionTitle, Subject } from "@/lib/admin-types";
+import type { PoliticalLeaning, Question, QuestionInput, QuestionTitle, Subject } from "@/lib/admin-types";
 import styles from "./admin.module.css";
 
 const EMPTY_QUESTION: QuestionInput = {
   short_title: "", question_text: "", choice1: "", choice2: "",
   choice3: null, choice4: null, answer: 0,
   explanation: "", why_it_spreads: "", sources: "", is_active: true,
+  political_leaning: 0,
+};
+
+const POLITICAL_LEANINGS: Record<PoliticalLeaning, { label: string; className: string }> = {
+  [-1]: { label: "Blue", className: styles.leaningBlue },
+  0: { label: "Neutral", className: styles.leaningNeutral },
+  1: { label: "Red", className: styles.leaningRed },
 };
 
 type Draft = Omit<QuestionInput, "choice3" | "choice4"> & { choice3: string; choice4: string };
@@ -25,6 +32,7 @@ function draftFrom(question: QuestionInput): Draft {
     why_it_spreads: question.why_it_spreads,
     sources: question.sources,
     is_active: question.is_active,
+    political_leaning: question.political_leaning,
   };
 }
 
@@ -65,7 +73,7 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
   const isLocked = pending || isDirty || saveFailed;
   const statistics = [
     { label: "Total subjects", value: subjects.length },
-    { label: "Total questions", value: questionTitles.length },
+    { label: "Total questions", value: questionTitles.filter((question) => question.is_active).length },
   ];
   const subjectGroups = subjects.map((subject) => ({
     subject,
@@ -146,7 +154,10 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
       // Keep the directory current when returning to the unselected Subject view.
       setQuestionTitles((current) => [
         ...current.filter((question) => question.id !== saved.id),
-        { id: saved.id, subject_id: saved.subject_id, short_title: saved.short_title },
+        {
+          id: saved.id, subject_id: saved.subject_id, short_title: saved.short_title,
+          is_active: saved.is_active, political_leaning: saved.political_leaning,
+        },
       ].sort((first, second) => first.id - second.id));
       if (isNew) {
         setQuestions((current) => [...current, saved]);
@@ -240,12 +251,22 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
         {!subjectId && (
           <section className={styles.directory} aria-label="Questions by Subject">
             {subjectGroups.map(({ subject, titles }) => {
+              // Keep inactive Questions available to edit, but exclude them from subject counts.
+              const activeTitles = titles.filter((question) => question.is_active);
+              const blueCount = activeTitles.filter((question) => question.political_leaning === -1).length;
+              const redCount = activeTitles.filter((question) => question.political_leaning === 1).length;
               return (
                 <section key={subject.id} className={styles.subjectGroup} aria-labelledby={`subject-${subject.id}`}>
                   <div className={styles.subjectHeading}>
                     <h2 id={`subject-${subject.id}`}>
                       {subject.title}
-                      <span className={styles.questionCount}> — {titles.length} {titles.length === 1 ? "question" : "questions"}</span>
+                      <span className={styles.questionCount}>
+                        {" — "}{activeTitles.length}{" "}
+                        <span role="img" aria-label={`${blueCount} Blue, ${redCount} Red`}>
+                          (<span className={styles.leaningBlue}>{blueCount}</span>/<span className={styles.leaningRed}>{redCount}</span>)
+                        </span>{" "}
+                        {activeTitles.length === 1 ? "question" : "questions"}
+                      </span>
                     </h2>
                     <div className={styles.checkboxRow}>
                       <input id={`subject-active-${subject.id}`} type="checkbox" checked={subject.is_active}
@@ -259,9 +280,14 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
                     <ul className={styles.questionList}>
                       {titles.map((question) => (
                         <li key={question.id}>
-                          <button type="button" className={styles.questionTitle} disabled={isLocked}
+                          <button type="button"
+                            className={`${styles.questionTitle} ${question.is_active ? "" : styles.inactiveQuestionTitle}`}
+                            disabled={isLocked}
                             onClick={() => void selectSubject(String(subject.id), question.id)}>
-                            {question.short_title}
+                            <span className={`${styles.leaningBox} ${POLITICAL_LEANINGS[question.political_leaning].className}`}
+                              role="img" aria-label={`Political leaning: ${POLITICAL_LEANINGS[question.political_leaning].label}`}
+                              title={`Political leaning: ${POLITICAL_LEANINGS[question.political_leaning].label}`} />
+                            <span>{question.short_title}</span>
                           </button>
                         </li>
                       ))}
@@ -293,6 +319,19 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
                 <input id="subject-id" value={subjectId} readOnly />
               </div>
               <TextField label="Short title" field="short_title" value={draft.short_title} onChange={changeText} />
+              <div className={styles.field}>
+                <label htmlFor="political-leaning">Political leaning</label>
+                <select id="political-leaning" value={draft.political_leaning} onChange={(event) => {
+                  const leaning = Number(event.target.value);
+                  if (leaning !== -1 && leaning !== 0 && leaning !== 1) return;
+                  setDraft((current) => ({ ...current, political_leaning: leaning }));
+                  setError("");
+                }}>
+                  <option value={-1}>Blue (-1)</option>
+                  <option value={0}>Neutral (0)</option>
+                  <option value={1}>Red (1)</option>
+                </select>
+              </div>
               <TextField label="Question text" field="question_text" value={draft.question_text} onChange={changeText} multiline />
               <TextField label="Choice 1" field="choice1" value={draft.choice1} onChange={changeText} />
               <TextField label="Choice 2" field="choice2" value={draft.choice2} onChange={changeText} />

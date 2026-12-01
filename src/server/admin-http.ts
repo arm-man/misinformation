@@ -27,14 +27,30 @@ export async function readJson(request: Request): Promise<unknown> {
   }
 }
 
+function describeAdminError(error: unknown): string {
+  const kind = error instanceof Error ? error.name : "UnknownError";
+  const errors: unknown[] = error instanceof AggregateError ? [error, ...error.errors] : [error];
+  // Error codes identify connection and schema failures without exposing SQL or credentials.
+  const codes = errors.flatMap((item) => {
+    if (item && typeof item === "object" && "code" in item
+      && typeof item.code === "string" && /^[A-Z0-9_]{1,32}$/.test(item.code)) {
+      return [item.code];
+    }
+    return [];
+  });
+  return codes.length ? `${kind} (${[...new Set(codes)].join(", ")})` : kind;
+}
+
 export async function unexpectedAdminError(context: string, error: unknown): Promise<Response> {
   // Keep SQL values, cookies, and credentials out of operational logs.
-  const kind = error instanceof Error ? error.name : "UnknownError";
-  const message = `${context}: ${kind}`;
+  const message = `${context}: ${describeAdminError(error)}`;
   try {
     await pool.query("INSERT INTO logs (message) VALUES ($1)", [message]);
-  } catch {
-    console.error("Could not write an Administration error to the logs table.");
+  } catch (loggingError) {
+    console.error("Could not write an Administration error to the logs table.", {
+      originalError: message,
+      loggingError: describeAdminError(loggingError),
+    });
     return apiError(500, "INTERNAL_ERROR", "Something went wrong. Please try again.");
   }
   if (process.env.RESEND_API_KEY && process.env.LOG_EMAIL_TO) {

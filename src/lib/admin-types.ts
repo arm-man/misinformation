@@ -4,6 +4,8 @@ export type Subject = {
   is_active: boolean;
 };
 
+export type PoliticalLeaning = -1 | 0 | 1;
+
 export type Question = {
   id: number;
   subject_id: number;
@@ -18,8 +20,9 @@ export type Question = {
   why_it_spreads: string;
   sources: string;
   is_active: boolean;
+  political_leaning: PoliticalLeaning;
 };
 
 export type QuestionInput = Omit<Question, "id" | "subject_id">;
 
-export type QuestionTitle = Pick<Question, "id" | "subject_id" | "short_title">;
+export type QuestionTitle = Pick<Question, "id" | "subject_id" | "short_title" | "is_active" | "political_leaning">;

@@ -85,6 +85,7 @@ Stores each Question, its Choices, and the Answer, all of which is maintained by
 | `why_it_spreads` | `text` | No | Text for “Why this misconception spreads.” This text may contain Markdown links. |
 | `sources` | `text` | No | Sources supporting the Answer. This text may contain Markdown links. |
 | `is_active` | `boolean` | No | Whether the Question is eligible for selection into a new Session. Use `DEFAULT true`. |
+| `political_leaning` | `smallint` | No | Administration-only leaning: -1 = Blue, 0 = Neutral, 1 = Red. Use `DEFAULT 0` and `CHECK (political_leaning IN (-1, 0, 1))`. |
 
 Constraints:
 
@@ -226,6 +227,8 @@ Apply `database/002_migration_add_subject_is_active.sql` after the initial migra
 Apply `database/003_migration_add_subject_description.sql` before running the application with Subject descriptions. It adds nullable `subjects.description` text with a nonblank constraint. Then run `database/004_populate_subject_descriptions.sql` to populate the nine initial descriptions by exact Subject title; unmatched titles are not inserted. Subjects without a description remain valid.
 
 `database/005_migration_add_student_disclaimer.sql` adds `students.guidelines_read boolean NOT NULL DEFAULT false`. The filename retains the original terminology; the column tracks the guidelines acknowledgement described in `Product.md`. Apply it only to databases where the column has not already been added. Existing Students start with `false`; acknowledgement updates only the current Student to `true`.
+
+`database/006_migration_add_questions_political_leaning.sql` adds `questions.political_leaning smallint NOT NULL DEFAULT 0` with permitted values -1, 0, and 1. Apply it only to databases where the column has not already been added, before using Administration with leaning support. Existing Questions default to Neutral. This field does not affect public Question selection or Session behavior.
 
 The initial migration creates tables in dependency order:
 

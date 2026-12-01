@@ -4,7 +4,7 @@ import type { QuestionInput } from "@/lib/admin-types";
 
 const FIELDS = [
   "short_title", "question_text", "choice1", "choice2", "choice3", "choice4",
-  "answer", "explanation", "why_it_spreads", "sources", "is_active",
+  "answer", "explanation", "why_it_spreads", "sources", "is_active", "political_leaning",
 ];
 const REQUIRED_TEXT = [
   "short_title", "question_text", "choice1", "choice2", "explanation", "why_it_spreads", "sources",
@@ -30,6 +30,9 @@ export function validateQuestionInput(value: unknown): { input?: QuestionInput; 
     }
   }
   if (typeof data.is_active !== "boolean") return { error: "Choose whether the Question is active." };
+  if (data.political_leaning !== -1 && data.political_leaning !== 0 && data.political_leaning !== 1) {
+    return { error: "Select a valid Political leaning: Blue, Neutral, or Red." };
+  }
   if (!Number.isInteger(data.answer) || ![1, 2, 3, 4].includes(data.answer as number)) {
     return { error: "Select a valid Answer." };
   }
@@ -51,6 +54,7 @@ export function validateQuestionInput(value: unknown): { input?: QuestionInput; 
       why_it_spreads: data.why_it_spreads as string,
       sources: data.sources as string,
       is_active: data.is_active,
+      political_leaning: data.political_leaning,
     },
   };
 }
