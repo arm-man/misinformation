@@ -45,13 +45,20 @@ These values should be defined in globals.css.
   - Record the event in the log table.
 
 ## Cookie
+
 - Store the Key in a browser cookie to link the browser's session to a Student.
 - On insertion of the Key to the server/database, if a Key collision occurs, the application will generate a replacement key and retry the insertion.
 - The cookie shall have an expiration of 365 days.
 
+## Site-mode
+
+- The name of the website and its wordmark are controlled by a feature toggle called site-mode with two options: misinformation-examination or the-cave.
+  - Wherever the name of the website is used, the site-mode should be read, and the appropriate name displayed based on the setting.
+- Site-mode is set in code to the-cave. However, changing the site-mode setting to misinformation-examination should restore the original Misinformation Examination naming without having to change other parts of the code.
+
 ## Wordmark
 
-- The Misinformation Examination wordmark shall display in the upper left of every page.
+- The public header wordmark uses one site-wide branding mode: Misinformation Examination or The Cave, depending on the site-mode.
 - Clicking the wordmark will redirect the student to the Landing Page, or reload the page if they are already on the Landing Page.
 
 ## Landing Page

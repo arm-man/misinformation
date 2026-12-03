@@ -3,6 +3,8 @@ import { getLandingData } from "@/server/landing-data";
 import { writePublicLog } from "@/server/public-log";
 import { STUDENT_COOKIE_NAME } from "@/server/students";
 import type { LandingSubject } from "@/lib/landing-types";
+import { SITE_BRANDING, SITE_MODE, SITE_NAME } from "@/lib/site-branding";
+import CaveWordmark from "./CaveWordmark";
 import EmailForm from "./EmailForm";
 import ShareLink from "./ShareLink";
 import SubjectList from "./SubjectList";
@@ -31,9 +33,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
       <header className={styles.header}>
         {/* A full navigation reloads the Landing Page when its wordmark is clicked here. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" className={styles.wordmark} aria-label="Misinformation Examination home">
-          <span className={styles.wordmarkIcon} aria-hidden="true">?</span>
-          <span>Misinformation <strong>Examination</strong></span>
+        <a href="/" className={styles.wordmark} aria-label={`${SITE_BRANDING.firstLine} ${SITE_BRANDING.secondLine} home`}>
+          {SITE_MODE === "the-cave" ? <CaveWordmark /> : <>
+            <span className={styles.wordmarkIcon} aria-hidden="true">?</span>
+            <span>{SITE_BRANDING.firstLine} <strong>{SITE_BRANDING.secondLine}</strong></span>
+          </>}
         </a>
       </header>
 
@@ -70,13 +74,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             <span className={styles.eyebrow}>The reason behind this</span>
             <h2 id="about-title">Truth takes a second look.</h2>
             <p>We encounter claims every day through conversations, headlines, and the media we trust. Some sound convincing because they fit what we already think. Others are repeated so often that we stop questioning them.</p>
-            <p>Misinformation Examination is a place to test those assumptions with questions about commonly held misconceptions, especially in news and social media. The goal is curiosity, not a score to define you.</p>
+            <p>{SITE_NAME} is a place to test those assumptions with questions about commonly held misconceptions, especially in news and social media. The goal is curiosity, not a score to define you.</p>
             <p>You may have heard that emotions change minds and facts do not. We believe facts can change minds, especially when we take time to check the sources, consider the context, and question what we thought we knew. That is why every examination is an invitation to look again.</p>
           </div>
         </section>
       </main>
 
-      <footer className={styles.footer}><span>Misinformation Examination</span><span>A little more curiosity, a little less certainty.</span></footer>
+      <footer className={styles.footer}><span>{SITE_NAME}</span><span>A little more curiosity, a little less certainty.</span></footer>
     </div>
   );
 }

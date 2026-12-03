@@ -53,7 +53,9 @@ If the documents conflict, do not silently choose one. Identify the conflict and
 ## Testing and Verification
 
 - Use manual smoke tests.
-- Run the relevant formatter, linter, type checker, tests, and build before declaring the work complete.
+- Run the relevant formatter, linter, type checker, and tests before declaring the work complete.
+- Reserve production builds for changes that materially affect production bundling, rendering, routing, dependencies, or build configuration.
+- Do not request execution outside the sandbox merely to perform routine verification.
 - If a check cannot be run, clearly state which check was skipped and why.
 - Never claim a test passed unless it was actually run.
 

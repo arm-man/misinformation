@@ -1,0 +1,34 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary-blue);
+}
+
+.emblem {
+  flex: none;
+  width: 44px;
+  height: 48px;
+}
+
+.light {
+  fill: var(--accent-brown);
+}
+
+.lettering {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.article {
+  padding-left: 3px;
+  font: 700 .65rem/1 Arial, Helvetica, sans-serif;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.name {
+  font: 400 2.525rem/.95 Georgia, "Times New Roman", serif;
+  letter-spacing: -.055em;
+}
