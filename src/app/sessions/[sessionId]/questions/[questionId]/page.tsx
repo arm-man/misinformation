@@ -18,12 +18,12 @@ export default async function QuestionPage({ params }: {
   if (!/^[1-9]\d*$/.test(sessionId) || !/^[1-9]\d*$/.test(questionId) ||
       !Number.isSafeInteger(Number(sessionId)) || !Number.isSafeInteger(Number(questionId))) notFound();
   const key = (await cookies()).get(STUDENT_COOKIE_NAME)?.value;
-  const student = await withPublicPageLogging("Loading Question identity failed", () => findStudent(key));
+  const student = await withPublicPageLogging("Could not look up the student for the question page", () => findStudent(key));
   if (!student) redirect("/");
-  const session = await withPublicPageLogging("Loading Question Session failed", () => loadSession(Number(sessionId)));
+  const session = await withPublicPageLogging("Could not load the examination for the question page", () => loadSession(Number(sessionId)));
   if (!session || session.student_id !== student.id) notFound();
   if (session.completed_at === null) redirect(`/sessions/${sessionId}`);
-  const question = await withPublicPageLogging("Loading Question details failed", () => loadQuestionDetail(session.id, Number(questionId)));
+  const question = await withPublicPageLogging("Could not load the question details", () => loadQuestionDetail(session.id, Number(questionId)));
   if (!question) notFound();
 
   return <><PublicHeader /><main className={`${styles.main} ${styles.questionMain}`}>

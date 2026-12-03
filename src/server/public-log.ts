@@ -2,6 +2,10 @@ import "server-only";
 
 import { pool } from "./db";
 
+export function describeStudent(student: { id: number; email: string | null }): string {
+  return student.email || `Student ${student.id} (no email provided)`;
+}
+
 export async function writePublicLog(message: string, severity: "error" | "warning" | "info" = "info"): Promise<void> {
   try {
     await pool.query("INSERT INTO logs (severity, message) VALUES ($1, $2)", [severity, message]);
@@ -44,7 +48,7 @@ export function positiveId(value: string): number | null {
 
 export async function unexpectedPublicError(context: string, error: unknown): Promise<Response> {
   const kind = error instanceof Error ? error.name : "UnknownError";
-  await writePublicLog(`${context}: ${kind}`, "error");
+  await writePublicLog(`${context}. Error type: ${kind}.`, "error");
   return apiError(500, "INTERNAL_ERROR", "Something went wrong. Please try again.");
 }
 
@@ -53,7 +57,7 @@ export async function withPublicPageLogging<T>(context: string, load: () => Prom
     return await load();
   } catch (error) {
     const kind = error instanceof Error ? error.name : "UnknownError";
-    await writePublicLog(`${context}: ${kind}`, "error");
+    await writePublicLog(`${context}. Error type: ${kind}.`, "error");
     throw error;
   }
 }

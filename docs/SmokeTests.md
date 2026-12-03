@@ -18,6 +18,8 @@
 
 **Check event notifications.** In an environment with `LOG_EMAIL_TO` configured, verify the test inbox receives event details for examination completion, email save, question feedback, and general feedback.
 
+**Check readable log messages.** With a saved student email, complete an examination and verify the new `logs` entry names the email and subject title. Submit question feedback and verify the message names the email, question short title, and subject title. Save an email and submit general feedback with a new email; verify each new log and feedback notification uses the saved email immediately. Repeat completion and feedback without an email and verify the student is identified as `Student N (no email provided)`. Retry completion and verify no duplicate completion log appears. Verify emailed log messages match their database entries. On a simulated server failure, verify the log explains the failed action and retains the error type (and available Administration error codes) without exposing credentials or SQL values.
+
 **Open AI providers.** From a completed Question page, verify ChatGPT opens with the Question in its prompt. Verify Gemini, Claude, Grok, and Perplexity open and the Question is copied with a confirmation message.
 
 **Check the mobile layout.** At phone width, verify that you can select a Subject, answer a Question, and tap a Question in results. If the results table overflows, verify it scrolls horizontally and all columns remain accessible.

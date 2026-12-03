@@ -20,9 +20,9 @@ export default async function SessionPage({ params, searchParams }: {
   const { sessionId: rawId } = await params;
   if (!/^[1-9]\d*$/.test(rawId) || !Number.isSafeInteger(Number(rawId))) notFound();
   const key = (await cookies()).get(STUDENT_COOKIE_NAME)?.value;
-  const student = await withPublicPageLogging("Loading Session identity failed", () => findStudent(key));
+  const student = await withPublicPageLogging("Could not look up the student for the examination page", () => findStudent(key));
   if (!student) redirect("/");
-  const session = await withPublicPageLogging("Loading Session details failed", () => loadSession(Number(rawId)));
+  const session = await withPublicPageLogging("Could not load the examination details", () => loadSession(Number(rawId)));
   if (!session || session.student_id !== student.id) notFound();
 
   if (session.completed_at === null) {
@@ -32,13 +32,13 @@ export default async function SessionPage({ params, searchParams }: {
         <ExaminationGuidelines />
       </main></>;
     }
-    const questions = await withPublicPageLogging("Loading examination Questions failed", () => loadExaminationQuestions(session.id));
+    const questions = await withPublicPageLogging("Could not load the examination questions", () => loadExaminationQuestions(session.id));
     return <><PublicHeader /><main className={`${styles.main} ${sessionStyles.examinationMain}`}>
       <Examination sessionId={session.id} title={session.title} initialQuestions={questions} />
     </main></>;
   }
 
-  const questions = await withPublicPageLogging("Loading Session results failed", () => loadResultQuestions(session.id));
+  const questions = await withPublicPageLogging("Could not load the examination results", () => loadResultQuestions(session.id));
   const correct = questions.filter((question) => question.guess === question.answer).length;
   const skipped = questions.filter((question) => question.guess === 0).length;
   const incorrect = questions.length - correct - skipped;

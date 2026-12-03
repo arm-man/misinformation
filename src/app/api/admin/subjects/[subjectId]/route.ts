@@ -21,6 +21,6 @@ export async function PATCH(request: Request, context: Context): Promise<Respons
     if (!updated) return apiError(404, "SUBJECT_NOT_FOUND", "Subject not found.");
     return new Response(null, { status: 204 });
   } catch (error) {
-    return unexpectedAdminError("Updating an Administration Subject failed", error);
+    return unexpectedAdminError("Could not update the subject's availability in Administration", error);
   }
 }

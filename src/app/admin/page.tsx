@@ -19,7 +19,7 @@ export default async function AdminPage() {
   try {
     [subjects, questionTitles] = await Promise.all([getAdminSubjects(), getAdminQuestionTitles()]);
   } catch (error) {
-    await unexpectedAdminError("Loading the Administration page failed", error);
+    await unexpectedAdminError("Could not load the Administration page", error);
     failed = true;
   }
   if (failed) return (

@@ -18,6 +18,6 @@ export async function PUT(request: Request, context: Context): Promise<Response>
     if (!question) return apiError(404, "QUESTION_NOT_FOUND", "Question not found.");
     return Response.json(question);
   } catch (error) {
-    return unexpectedAdminError("Updating an Administration Question failed", error);
+    return unexpectedAdminError("Could not save changes to the question in Administration", error);
   }
 }

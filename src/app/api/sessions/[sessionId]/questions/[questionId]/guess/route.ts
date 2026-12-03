@@ -30,6 +30,6 @@ export async function PUT(request: Request, { params }: {
     if (error === "SESSION_ALREADY_COMPLETED") return apiError(409, error, "This examination is already complete.");
     return new Response(null, { status: 200 });
   } catch (error) {
-    return unexpectedPublicError("Saving a Guess failed", error);
+    return unexpectedPublicError("Could not save the student's answer", error);
   }
 }

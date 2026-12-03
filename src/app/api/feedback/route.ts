@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { isValidEmail } from "@/lib/email";
 import { saveGeneralFeedback } from "@/server/feedback-data";
-import { apiError, readJson, sendNotification, unexpectedPublicError, writePublicLog } from "@/server/public-log";
+import { apiError, describeStudent, readJson, sendNotification, unexpectedPublicError, writePublicLog } from "@/server/public-log";
 import { createStudent, findStudent, STUDENT_COOKIE_NAME, studentCookieOptions } from "@/server/students";
 
 export const runtime = "nodejs";
@@ -23,11 +23,13 @@ export async function POST(request: Request): Promise<Response> {
     const student = existing ?? await createStudent();
     await saveGeneralFeedback(student.id, message, email);
     if (!existing) cookieStore.set(studentCookieOptions(student.key));
-    if (email) await writePublicLog(`Student ${student.id} saved an email address.`);
-    await writePublicLog(`Student ${student.id} submitted general feedback.`);
-    await sendNotification(`General feedback from Student ${student.id}:\n\n${message}`, "New general feedback added to Misinformation");
+    // Use the newly saved email when this submission also updates contact details.
+    const studentLabel = describeStudent({ ...student, email: email ?? student.email });
+    if (email) await writePublicLog(`${studentLabel} saved their email address.`);
+    await writePublicLog(`${studentLabel} submitted general feedback.`);
+    await sendNotification(`General feedback from ${studentLabel}:\n\n${message}`, "New general feedback added to Misinformation");
     return new Response(null, { status: 200 });
   } catch (error) {
-    return unexpectedPublicError("Submitting general feedback failed", error);
+    return unexpectedPublicError("Could not submit general feedback", error);
   }
 }

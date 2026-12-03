@@ -320,7 +320,7 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
               </div>
               <TextField label="Short title" field="short_title" value={draft.short_title} onChange={changeText} />
               <div className={styles.field}>
-                <label htmlFor="political-leaning">Political leaning</label>
+                <label htmlFor="political-leaning">Truth politically favors</label>
                 <select id="political-leaning" value={draft.political_leaning} onChange={(event) => {
                   const leaning = Number(event.target.value);
                   if (leaning !== -1 && leaning !== 0 && leaning !== 1) return;

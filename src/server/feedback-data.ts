@@ -23,15 +23,17 @@ export async function saveGeneralFeedback(studentId: number, message: string, em
   }
 }
 
-export async function canGiveQuestionFeedback(studentId: number, questionId: number): Promise<boolean> {
-  const result = await pool.query(
-    `SELECT 1 FROM session_questions
+export async function findFeedbackQuestion(studentId: number, questionId: number): Promise<{ short_title: string; subject_title: string } | null> {
+  const result = await pool.query<{ short_title: string; subject_title: string }>(
+    `SELECT questions.short_title, subjects.title AS subject_title FROM session_questions
      JOIN sessions ON sessions.id = session_questions.session_id
+     JOIN questions ON questions.id = session_questions.question_id
+     JOIN subjects ON subjects.id = sessions.subject_id
      WHERE sessions.student_id = $1 AND sessions.completed_at IS NOT NULL
        AND session_questions.question_id = $2 LIMIT 1`,
     [studentId, questionId],
   );
-  return Boolean(result.rowCount);
+  return result.rows[0] ?? null;
 }
 
 export async function saveQuestionFeedback(studentId: number, questionId: number, message: string): Promise<void> {

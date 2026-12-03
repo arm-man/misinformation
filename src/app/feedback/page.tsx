@@ -10,7 +10,7 @@ export const runtime = "nodejs";
 
 export default async function FeedbackPage({ searchParams }: { searchParams: Promise<{ returnTo?: string | string[] }> }) {
   const key = (await cookies()).get(STUDENT_COOKIE_NAME)?.value;
-  const student = await withPublicPageLogging("Loading Feedback identity failed", () => findStudent(key));
+  const student = await withPublicPageLogging("Could not look up the student for the feedback page", () => findStudent(key));
   const { returnTo: requestedReturnTo } = await searchParams;
   // Only return to a results route; a direct visit falls back to the Landing Page.
   const returnTo = typeof requestedReturnTo === "string" && /^\/sessions\/[1-9]\d*$/.test(requestedReturnTo) ? requestedReturnTo : "/";

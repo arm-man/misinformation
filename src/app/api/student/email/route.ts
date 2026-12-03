@@ -19,14 +19,13 @@ export async function PUT(request: Request): Promise<Response> {
     const student = await findStudent(cookieStore.get(STUDENT_COOKIE_NAME)?.value);
     if (student) {
       await saveStudentEmail(student.id, email);
-      await writePublicLog(`Student ${student.id} saved an email address.`);
     } else {
       const created = await createStudent(email);
       cookieStore.set(studentCookieOptions(created.key));
-      await writePublicLog(`Student ${created.id} saved an email address.`);
     }
+    await writePublicLog(`${email} saved their email address.`);
     return new Response(null, { status: 200 });
   } catch (error) {
-    return unexpectedPublicError("Saving a Student email failed", error);
+    return unexpectedPublicError("Could not save the student's email address", error);
   }
 }

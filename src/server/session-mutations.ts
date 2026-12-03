@@ -43,13 +43,19 @@ export async function saveGuess(studentId: number, sessionId: number, questionId
   }
 }
 
-export async function completeSession(studentId: number, sessionId: number): Promise<{ error: CompletionError | null; completedNow: boolean }> {
+type CompletionResult =
+  | { error: CompletionError | null; completedNow: false }
+  | { error: null; completedNow: true; subjectTitle: string };
+
+export async function completeSession(studentId: number, sessionId: number): Promise<CompletionResult> {
   const client = await pool.connect();
   let committed = false;
   try {
     await client.query("BEGIN");
-    const session = await client.query<{ student_id: number; completed_at: Date | null }>(
-      "SELECT student_id, completed_at FROM sessions WHERE id = $1 FOR UPDATE", [sessionId],
+    const session = await client.query<{ student_id: number; completed_at: Date | null; title: string }>(
+      `SELECT sessions.student_id, sessions.completed_at, subjects.title
+       FROM sessions JOIN subjects ON subjects.id = sessions.subject_id
+       WHERE sessions.id = $1 FOR UPDATE OF sessions`, [sessionId],
     );
     if (!session.rows[0]) return { error: "SESSION_NOT_FOUND", completedNow: false };
     if (session.rows[0].student_id !== studentId) return { error: "SESSION_FORBIDDEN", completedNow: false };
@@ -61,7 +67,7 @@ export async function completeSession(studentId: number, sessionId: number): Pro
     await client.query("UPDATE sessions SET completed_at = NOW() WHERE id = $1", [sessionId]);
     await client.query("COMMIT");
     committed = true;
-    return { error: null, completedNow: true };
+    return { error: null, completedNow: true, subjectTitle: session.rows[0].title };
   } finally {
     try {
       if (!committed) await client.query("ROLLBACK");

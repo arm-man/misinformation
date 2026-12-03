@@ -18,6 +18,6 @@ export async function POST(request: Request): Promise<Response> {
     (await cookies()).set({ ...adminCookieOptions(session.maxAge), value: session.value });
     return new Response(null, { status: 200 });
   } catch (error) {
-    return unexpectedAdminError("Administration sign in failed", error);
+    return unexpectedAdminError("Could not sign in to Administration", error);
   }
 }

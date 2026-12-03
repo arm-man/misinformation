@@ -11,6 +11,6 @@ export async function POST(): Promise<Response> {
     await acknowledgeStudentGuidelines(student.id);
     return new Response(null, { status: 200 });
   } catch (error) {
-    return unexpectedPublicError("Acknowledging Student guidelines failed", error);
+    return unexpectedPublicError("Could not save the student's acknowledgement of the guidelines", error);
   }
 }

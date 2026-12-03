@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { apiError, positiveId, unexpectedPublicError, writePublicLog } from "@/server/public-log";
+import { apiError, describeStudent, positiveId, unexpectedPublicError, writePublicLog } from "@/server/public-log";
 import { completeSession } from "@/server/session-mutations";
 import { findStudent, STUDENT_COOKIE_NAME } from "@/server/students";
 
@@ -15,9 +15,9 @@ export async function POST(_request: Request, { params }: { params: Promise<{ se
     if (result.error === "SESSION_NOT_FOUND") return apiError(404, result.error, "Session not found.");
     if (result.error === "SESSION_FORBIDDEN") return apiError(403, result.error, "This session belongs to another student.");
     if (result.error === "SESSION_INCOMPLETE") return apiError(409, result.error, "Answer or skip every question before finishing.");
-    if (result.completedNow) await writePublicLog(`Student ${student.id} completed Session ${sessionId}.`);
+    if (result.completedNow) await writePublicLog(`${describeStudent(student)} completed the examination for "${result.subjectTitle}".`);
     return new Response(null, { status: 200 });
   } catch (error) {
-    return unexpectedPublicError("Completing a Session failed", error);
+    return unexpectedPublicError("Could not complete the examination", error);
   }
 }

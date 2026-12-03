@@ -22,6 +22,6 @@ export async function POST(request: Request): Promise<Response> {
     if (result.newKey) cookieStore.set(studentCookieOptions(result.newKey));
     return Response.json({ sessionId: result.sessionId }, { status: result.created ? 201 : 200 });
   } catch (error) {
-    return unexpectedPublicError("Starting a Session failed", error);
+    return unexpectedPublicError("Could not start or resume the examination", error);
   }
 }

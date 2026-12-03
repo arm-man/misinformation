@@ -16,7 +16,7 @@ export async function GET(_request: Request, context: Context): Promise<Response
     }
     return Response.json(await getAdminQuestions(subjectId));
   } catch (error) {
-    return unexpectedAdminError("Loading Administration Questions failed", error);
+    return unexpectedAdminError("Could not load the subject's questions in Administration", error);
   }
 }
 
@@ -34,6 +34,6 @@ export async function POST(request: Request, context: Context): Promise<Response
     if (!question) return apiError(404, "SUBJECT_NOT_FOUND", "Subject not found.");
     return Response.json(question, { status: 201 });
   } catch (error) {
-    return unexpectedAdminError("Creating an Administration Question failed", error);
+    return unexpectedAdminError("Could not create the question in Administration", error);
   }
 }

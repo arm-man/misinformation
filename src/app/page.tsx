@@ -21,7 +21,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
     hasEmail = data.hasEmail;
   } catch (error) {
     const kind = error instanceof Error ? error.name : "UnknownError";
-    await writePublicLog(`Loading the Landing Page failed: ${kind}`, "error");
+    await writePublicLog(`Could not load the home page. Error type: ${kind}.`, "error");
     loadFailed = true;
   }
   const emailSaved = (await searchParams).emailSaved === "1";

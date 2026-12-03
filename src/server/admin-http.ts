@@ -43,7 +43,7 @@ function describeAdminError(error: unknown): string {
 
 export async function unexpectedAdminError(context: string, error: unknown): Promise<Response> {
   // Keep SQL values, cookies, and credentials out of operational logs.
-  const message = `${context}: ${describeAdminError(error)}`;
+  const message = `${context}. Error details: ${describeAdminError(error)}.`;
   try {
     await pool.query("INSERT INTO logs (message) VALUES ($1)", [message]);
   } catch (loggingError) {

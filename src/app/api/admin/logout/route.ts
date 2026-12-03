@@ -11,6 +11,6 @@ export async function POST(): Promise<Response> {
     (await cookies()).set({ ...adminCookieOptions(0), value: "" });
     return new Response(null, { status: 200 });
   } catch (error) {
-    return unexpectedAdminError("Administration sign out failed", error);
+    return unexpectedAdminError("Could not sign out of Administration", error);
   }
 }

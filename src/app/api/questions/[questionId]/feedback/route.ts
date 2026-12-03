@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
-import { canGiveQuestionFeedback, saveQuestionFeedback } from "@/server/feedback-data";
-import { apiError, positiveId, readJson, sendNotification, unexpectedPublicError, writePublicLog } from "@/server/public-log";
+import { findFeedbackQuestion, saveQuestionFeedback } from "@/server/feedback-data";
+import { apiError, describeStudent, positiveId, readJson, sendNotification, unexpectedPublicError, writePublicLog } from "@/server/public-log";
 import { findStudent, STUDENT_COOKIE_NAME } from "@/server/students";
 
 export const runtime = "nodejs";
@@ -16,15 +16,18 @@ export async function POST(request: Request, { params }: { params: Promise<{ que
   try {
     const student = await findStudent((await cookies()).get(STUDENT_COOKIE_NAME)?.value);
     if (!student) return apiError(401, "STUDENT_REQUIRED", "Complete an examination first.");
-    if (!await canGiveQuestionFeedback(student.id, questionId)) {
+    const question = await findFeedbackQuestion(student.id, questionId);
+    if (!question) {
       return apiError(404, "QUESTION_NOT_FOUND", "Question not found in your completed examinations.");
     }
     const message = body.message.trim();
     await saveQuestionFeedback(student.id, questionId, message);
-    await writePublicLog(`Student ${student.id} submitted feedback for Question ${questionId}.`);
-    await sendNotification(`Question ${questionId} feedback from Student ${student.id}:\n\n${message}`, "New question feedback added to Misinformation");
+    const studentLabel = describeStudent(student);
+    const questionLabel = `"${question.short_title}" in "${question.subject_title}"`;
+    await writePublicLog(`${studentLabel} submitted feedback on the question ${questionLabel}.`);
+    await sendNotification(`Feedback from ${studentLabel} on the question ${questionLabel}:\n\n${message}`, "New question feedback added to Misinformation");
     return new Response(null, { status: 200 });
   } catch (error) {
-    return unexpectedPublicError("Submitting Question feedback failed", error);
+    return unexpectedPublicError("Could not submit question feedback", error);
   }
 }
