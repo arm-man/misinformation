@@ -1,6 +1,6 @@
 import "server-only";
 
-import { pool } from "./db";
+import { writeLog } from "./log";
 
 export function describeStudent(student: { id: number; email: string | null }): string {
   return student.email || `Student ${student.id} (no email provided)`;
@@ -8,35 +8,9 @@ export function describeStudent(student: { id: number; email: string | null }): 
 
 export async function writePublicLog(message: string, severity: "error" | "warning" | "info" = "info"): Promise<void> {
   try {
-    await pool.query("INSERT INTO logs (severity, message) VALUES ($1, $2)", [severity, message]);
+    await writeLog(message, severity);
   } catch {
     console.error("Could not write a public event to the logs table.");
-    return;
-  }
-
-  await sendNotification(message);
-}
-
-export async function sendNotification(message: string, subject = "New log added to Misinformation"): Promise<void> {
-  if (!process.env.RESEND_API_KEY || !process.env.LOG_EMAIL_TO) return;
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      signal: AbortSignal.timeout(5000),
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: "Cherry Tree <logs@misinformation.wadecherry.us>",
-        to: process.env.LOG_EMAIL_TO,
-        subject,
-        text: message,
-      }),
-    });
-    if (!response.ok) console.error("Could not email a public log entry.");
-  } catch {
-    console.error("Could not email a public log entry.");
   }
 }
 

@@ -289,7 +289,7 @@ Do not create a custom error-handling framework.
 ## Logging and Monitoring
 
 Write server-side errors and operational warnings to the PostgreSQL `logs` table when the database is available. Errors use the default `error` severity; warnings use severity `warning`. If database logging fails, write the error to the server console without retrying the database write.
-After each application-created log row commits, make a best-effort attempt to email its exact message through Resend to `LOG_EMAIL_TO`, from `Cherry Tree <logs@misinformation.wadecherry.us>`, with the subject `New log added to Misinformation`. Email failures are written to the server console and must not fail or roll back the operation that created the log. Do not introduce another logging, monitoring, tracing, or observability service.
+All application-created log inserts use the server-only `writeLog` helper in `src/server/log.ts`. After each row commits, it makes a best-effort attempt to email its exact message through Resend to `LOG_EMAIL_TO`, from `The Cave <logs@thecave.website>`, with the subject `New log added to The Cave`. Email failures (including missing configuration) are written to the server console and must not fail or roll back the operation that created the log. Each send has a five-second timeout and no retries. Do not introduce another logging, monitoring, tracing, or observability service.
 
 ## Testing
 

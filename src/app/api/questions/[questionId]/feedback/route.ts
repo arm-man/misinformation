@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { findFeedbackQuestion, saveQuestionFeedback } from "@/server/feedback-data";
-import { apiError, describeStudent, positiveId, readJson, sendNotification, unexpectedPublicError, writePublicLog } from "@/server/public-log";
+import { sendNotification } from "@/server/log";
+import { apiError, describeStudent, positiveId, readJson, unexpectedPublicError, writePublicLog } from "@/server/public-log";
 import { findStudent, STUDENT_COOKIE_NAME } from "@/server/students";
 
 export const runtime = "nodejs";
