@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import type { PoliticalLeaning, Question, QuestionInput, QuestionTitle, Subject } from "@/lib/admin-types";
+import { SITE_NAME } from "@/lib/site-branding";
 import styles from "./admin.module.css";
 
 const EMPTY_QUESTION: QuestionInput = {
@@ -229,7 +230,7 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
       <div className={styles.panel}>
         <header className={styles.header}>
           <div>
-            <p className={styles.eyebrow}>Misinformation Examination</p>
+            <p className={styles.eyebrow}>{SITE_NAME}</p>
             <h1>Administration</h1>
           </div>
           <button type="button" className={styles.secondary} onClick={signOut} disabled={pending}>Sign out</button>

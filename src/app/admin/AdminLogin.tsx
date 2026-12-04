@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { SITE_NAME } from "@/lib/site-branding";
 import styles from "./admin.module.css";
 
 export default function AdminLogin() {
@@ -35,7 +36,7 @@ export default function AdminLogin() {
   return (
     <main className={styles.shell}>
       <form className={`${styles.panel} ${styles.login}`} onSubmit={signIn}>
-        <p className={styles.eyebrow}>Misinformation Examination</p>
+        <p className={styles.eyebrow}>{SITE_NAME}</p>
         <h1>Administration</h1>
         <p className={styles.muted}>Sign in to manage Questions.</p>
         <label htmlFor="admin-password">Password</label>
