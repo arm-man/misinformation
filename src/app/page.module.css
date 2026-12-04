@@ -1,22 +1,22 @@
 .page { min-height: 100vh; }
-.savedNotice { max-width: 1160px; margin: 16px auto 0; padding: 15px 20px; background: #e8f1e9; color: #38634a; border: 1px solid #bbd2be; border-radius: 4px; }
-.header { max-width: 1240px; margin: auto; min-height: 92px; padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.savedNotice { max-width: 1080px; margin: 16px auto 0; padding: 15px 20px; background: #e8f1e9; color: #38634a; border: 1px solid #bbd2be; border-radius: 4px; }
+.header { max-width: 1160px; margin: auto; min-height: 92px; padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .wordmark { display: inline-flex; align-items: center; gap: 12px; color: var(--foreground); text-decoration: none; font-size: 1rem; letter-spacing: -.025em; }
 .wordmark strong { display: block; font-size: 1.12rem; font-weight: 700; }
 .wordmarkIcon { display: grid; place-items: center; width: 37px; height: 37px; border: 2px solid var(--primary-blue); border-radius: 50%; color: var(--primary-blue); font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; }
-.hero { max-width: 1240px; margin: auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: center; gap: 40px; padding: 32px 40px 48px; }
+.hero { max-width: 1160px; margin: auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: center; gap: 40px; padding: 32px 40px 48px; }
 .heroCopy { max-width: 680px; }
 .eyebrow { color: var(--accent-brown); font-size: .75rem; text-transform: uppercase; letter-spacing: .17em; font-weight: 800; }
 .hero h1 { margin: 22px 0 26px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.4rem, 5.5vw, 5.4rem); line-height: 1.07; font-weight: 400; letter-spacing: -.055em; text-wrap: balance; }
 .hero h1 em { color: var(--primary-blue); font-weight: 400; }
-.hero p { max-width: 510px; margin: 0; color: var(--muted-text); font-size: 1.17rem; line-height: 1.7; }
+.hero p { max-width: 510px; margin: 0; color: var(--muted-text); font-size: calc(1.17rem - 2px); line-height: 1.45; }
 .heroArt { position: relative; min-height: 400px; display: grid; place-items: center; background: var(--soft-accent); border-radius: 48% 52% 42% 58% / 49% 43% 57% 51%; }
 .artCircleOuter, .artCircleMiddle, .artCircleInner { display: grid; place-items: center; border-radius: 50%; }
 .artCircleOuter { width: min(330px, 82%); aspect-ratio: 1; border: 1px solid #b9a48e; }
 .artCircleMiddle { width: 77%; aspect-ratio: 1; border: 1px solid #b9a48e; }
 .artCircleInner { width: 68%; aspect-ratio: 1; background: var(--primary-blue); color: var(--surface); font-family: Georgia, serif; font-size: 7rem; }
 .artCaption { position: absolute; bottom: 35px; color: var(--accent-brown); font-family: Georgia, serif; font-style: italic; font-size: 1.2rem; }
-.examinations { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 32px max(40px, calc((100vw - 1160px) / 2)) 36px; scroll-margin-top: 20px; }
+.examinations { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 32px max(40px, calc((100vw - 1080px) / 2)) 36px; scroll-margin-top: 20px; }
 .sectionHeading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 26px; }
 .sectionHeading h2, .about h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; }
 .sectionHeading h2 { font-size: clamp(2.3rem, 3.6vw, 3.5rem); margin: 8px 0 0; }
@@ -28,13 +28,13 @@
 }
 .subjectCard:active:not(:disabled) { border-color: var(--primary-blue); background: var(--soft-accent); transform: scale(.98); box-shadow: none; }
 .subjectCard:disabled { cursor: wait; opacity: .7; }
-.subjectStatus { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-brown); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.subjectStatus { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; color: var(--accent-brown); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
 .subjectStatus::before { content: ''; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; }
 .statusProgress { color: var(--primary-blue); }
 .statusProgress::before { background: var(--primary-blue); }
 .statusComplete { color: #4c705c; }
 .statusComplete::before { background: #4c705c; }
-.subjectTitle { margin: 8px 0 0; font-family: Georgia, serif; font-size: 1.55rem; line-height: 1.2; }
+.subjectTitle { margin: 0; font-family: Georgia, serif; font-size: 1.55rem; line-height: 1.2; }
 .subjectDescription { margin-top: 6px; color: var(--muted-text); font-size: .95rem; line-height: 1.5; }
 .subjectAction { margin-top: 6px; color: var(--primary-blue); font-size: .9rem; font-weight: 700; }
 .emptySubjects { padding: 30px; background: var(--background); color: var(--muted-text); border: 1px solid var(--border); }
@@ -44,9 +44,9 @@
 .emailCompact { margin: 28px 0; padding: 30px; }
 .emailSection.resultsEmail { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 0 16px #315a7829, 0 6px 18px #315a781a; padding-top: 14px; align-items: start; }
 .emailSection.resultsEmail h2 { margin-top: 0; font-size: 1.75rem; }
-/* Keep the landing pane compact, with slightly less space above its label. */
-.page .emailSection { padding: 23.3px 32.5px 27.3px; row-gap: 20px; }
-.page .emailSection h2 { font-size: 1.65rem; }
+/* Balance the landing pane's spacing around its heading and form. */
+.page .emailSection { max-width: 1080px; padding: 24px 32.5px; row-gap: 20px; }
+.page .emailSection h2 { margin: 0 0 8px; font-size: 1.65rem; }
 .emailSection h2 { margin: 10px 0 12px; font-family: Georgia, serif; font-weight: 400; font-size: 2.2rem; letter-spacing: -.04em; }
 .emailSection p { margin: 0; line-height: 1.6; color: var(--muted-text); }
 .emailForm { display: flex; gap: 10px; }
@@ -57,20 +57,24 @@
 .emailSection .emailPrivacy { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-size: .78rem; line-height: 1.5; }
 .emailPrivacy svg { flex: none; }
 .emailMessage { margin-top: 12px !important; color: var(--error) !important; font-size: .9rem; }
-.shareSection { max-width: 1160px; margin: 24px auto 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.shareSection { max-width: 1080px; margin: 24px auto 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .shareAfterEmail { margin-top: -8px; }
 .shareSection h2 { max-width: 680px; font: 400 1.65rem/1.2 Georgia, serif; letter-spacing: -.03em; }
 .shareActions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.shareButton { min-height: 48px; padding: 10px 23px; border: 0; border-radius: 4px; background: var(--primary-blue); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.shareButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 23px; border: 0; border-radius: 4px; background: var(--primary-blue); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.shareButton svg { flex: none; }
 .shareButton:hover { background: var(--primary-hover); }
 .shareButton:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 3px; }
 .shareStatus { color: var(--primary-blue); font-weight: 700; }
 .shareStatus:empty { display: none; }
-.about { max-width: 1160px; margin: 0 auto; padding: 20px 0 40px; scroll-margin-top: 40px; }
+.about { max-width: 1080px; margin: 0 auto; padding: 20px 0 40px; scroll-margin-top: 40px; }
 .about h2 { font-size: clamp(1.955rem, 3.145vw, 3.23rem); line-height: 1.15; }
-.page .emailSection h2, .shareSection h2, .about h2 { margin: 6px 0 8px; }
-.about p { max-width: 680px; font-size: 1.06rem; line-height: 1.85; color: var(--muted-text); margin: 0 0 20px; }
-.footer { border-top: 1px solid var(--border); max-width: 1160px; margin: auto; padding: 22px 0 28px; display: flex; justify-content: space-between; gap: 20px; color: var(--muted-text); font-size: .88rem; }
+.shareSection h2, .about h2 { margin: 6px 0 8px; }
+.about p { max-width: 100%; font-size: calc(1.17rem - 2px); line-height: 1.45; color: var(--muted-text); margin: 0 0 20px; }
+.aboutQuote { margin: 12px 0 20px; padding-inline-start: clamp(16px, 3vw, 32px); }
+.aboutQuote blockquote { margin: 0; }
+.aboutQuote figcaption { color: var(--muted-text); font-size: 1rem; line-height: 1.5; }
+.footer { border-top: 1px solid var(--border); max-width: 1080px; margin: auto; padding: 22px 0 28px; display: flex; justify-content: space-between; gap: 20px; color: var(--muted-text); font-size: .88rem; }
 @media (max-width: 800px) { .savedNotice { margin: 16px 30px 0; } .hero { grid-template-columns: 1fr; padding-top: 28px; gap: 36px; } .heroArt { min-height: 330px; } .subjectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .emailSection { margin: 36px 30px; grid-template-columns: 1fr; } .emailCompact { margin: 25px 0; } .about { padding: 20px 30px 40px; } .footer { margin: 0 30px; } }
 @media (max-width: 560px) { .savedNotice { margin: 12px 20px 0; } .header { padding: 20px; min-height: 76px; } .hero { padding: 24px 20px 36px; } .hero h1 { font-size: clamp(2.9rem, 12vw, 4rem); } .heroArt { min-height: 290px; } .artCircleOuter { width: 245px; } .artCaption { bottom: 22px; } .examinations { padding: 28px 20px; } .sectionHeading { display: block; } .sectionHeading p { margin-top: 12px; } .subjectGrid { grid-template-columns: 1fr; } .subjectCard { min-height: 108px; } .emailSection { margin: 32px 20px; padding: 31px 24px; gap: 25px; } .emailCompact { margin: 25px 0; padding: 24px; } .emailForm { flex-direction: column; } .about { padding: 18px 20px 40px; } .footer { margin: 0 20px; display: block; } .footer span { display: block; margin-bottom: 8px; } }
 
@@ -84,9 +88,12 @@
   .subjectCard { min-height: 108px; }
   .emailSection { margin-top: 32px; margin-bottom: 32px; padding-top: 30px; padding-bottom: 30px; }
   .emailCompact { margin-top: 24px; margin-bottom: 24px; padding: 24px; }
-  .page .emailSection { padding-top: 15.5px; padding-bottom: 19.5px; }
+  .page .emailSection { padding-top: 20px; padding-bottom: 20px; }
+  .shareSection { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; text-align: left; }
+  .shareActions { align-items: flex-end; max-width: 320px; }
+  .shareStatus { text-align: right; }
   .about { padding-top: 20px; padding-bottom: 40px; }
-  .about p { line-height: 1.65; margin-bottom: 14px; }
+  .about p { margin-bottom: 14px; }
   .footer { padding-top: 16px; padding-bottom: 20px; }
 }
 
@@ -96,7 +103,7 @@
 }
 
 @media (max-width: 560px) {
-  .page .emailSection { padding: 16.15px 15.6px 20.15px; row-gap: 16px; }
+  .page .emailSection { padding: 20px 16px; row-gap: 16px; }
   .shareSection { margin: 24px 20px 0; padding: 18px 0; }
   .shareAfterEmail { margin-top: -8px; }
 }

@@ -26,10 +26,18 @@ export default function ShareLink({ afterEmail }: { afterEmail: boolean }) {
     <div>
       <span className={styles.eyebrow}>Pass it along</span>
       <h2 id="share-title">How well would your friends do?</h2>
-      <div className={styles.shareActions}>
-        <button className={styles.shareButton} type="button" onClick={copyLink}>Share</button>
-        <span className={styles.shareStatus} role="status" aria-live="polite">{message}</span>
-      </div>
+    </div>
+    <div className={styles.shareActions}>
+      <button className={styles.shareButton} type="button" onClick={copyLink}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="18" cy="19" r="3" />
+        </svg>
+        Share
+      </button>
+      <span className={styles.shareStatus} role="status" aria-live="polite">{message}</span>
     </div>
   </section>;
 }

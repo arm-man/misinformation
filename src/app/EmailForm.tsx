@@ -35,12 +35,12 @@ export default function EmailForm({ returnTo = "/", showEyebrow = true, variant 
     <div>
       {showEyebrow && <span className={styles.eyebrow}>Stay connected</span>}
       <h2 id="email-title">Save your results</h2>
-      <p>{variant === "results" ? "Save your examination results and track your progress over time." : "Enter your email address to save your examination results."}</p>
+      <p>{variant === "results" ? "Save your examination results and track your progress over time." : "Access your progress and results across devices."}</p>
     </div>
     <div>
       <form className={styles.emailForm} onSubmit={submit}>
         <input aria-label="Email address" type="email" autoComplete="email" placeholder="Your email address" value={email} maxLength={MAX_EMAIL_LENGTH} onChange={(event) => setEmail(event.target.value)} required />
-        <button type="submit" disabled={!isValidEmail(email.trim()) || pending}>{pending ? "Saving…" : variant === "results" ? "Save results" : "Submit"}</button>
+        <button type="submit" disabled={!isValidEmail(email.trim()) || pending}>{pending ? "Saving…" : variant === "results" ? "Save results" : "Save"}</button>
       </form>
       {(variant === "results" || returnTo === "/") && <p className={styles.emailPrivacy}>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>

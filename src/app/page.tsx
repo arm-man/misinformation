@@ -47,7 +47,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
           <div className={styles.heroCopy}>
             <span className={styles.eyebrow}>A closer look at what we believe</span>
             <h1 id="hero-title">Can <em>you</em> identify fake news?</h1>
-            <p>In an age of social media and politicized news, misinformation is rampant. Repeated by influencers, journalists, and political leaders, falsehoods can become widely accepted as facts. Yet many of the people who have been misled are convinced they know the truth. Surely you&apos;re not one of them. Or are you?</p>
+            <p>In our age of social media, misinformation spreads. Repeated by influencers, journalists, and political leaders, falsehoods can become widely accepted as facts. Yet many of the people who have been misled are convinced that they know the truth. Surely you&apos;re not one of them. Or are you?</p>
           </div>
           <div className={styles.heroArt} aria-hidden="true">
             <div className={styles.artCircleOuter}><div className={styles.artCircleMiddle}><div className={styles.artCircleInner}>?</div></div></div>
@@ -66,16 +66,21 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
           {loadFailed ? <p className={styles.loadError} role="alert">Examinations are temporarily unavailable. Please try again shortly.</p> : <SubjectList subjects={subjects} />}
         </section>
 
-        {!loadFailed && !hasEmail && <EmailForm />}
+        {!loadFailed && !hasEmail && <EmailForm showEyebrow={false} />}
         <ShareLink afterEmail={!loadFailed && !hasEmail} />
 
         <section id="about" className={styles.about} aria-labelledby="about-title">
           <div className={styles.aboutCopy}>
             <span className={styles.eyebrow}>The reason behind this</span>
-            <h2 id="about-title">Truth takes a second look.</h2>
+            <figure className={styles.aboutQuote}>
+              <blockquote>
+                <h2 id="about-title"><em>“We fight with one another about shadows only.”</em></h2>
+              </blockquote>
+              <figcaption>— Plato, <em>Republic</em>, Book VII</figcaption>
+            </figure>
             <p>We encounter claims every day through conversations, headlines, and the media we trust. Some sound convincing because they fit what we already think. Others are repeated so often that we stop questioning them.</p>
             <p>{SITE_NAME} is a place to test those assumptions with questions about commonly held misconceptions, especially in news and social media. The goal is curiosity, not a score to define you.</p>
-            <p>You may have heard that emotions change minds and facts do not. We believe facts can change minds, especially when we take time to check the sources, consider the context, and question what we thought we knew. That is why every examination is an invitation to look again.</p>
+            <p>Changing our minds is rarely easy. But facts matter, especially when we take the time to examine the sources, consider the context, and question what we thought we knew. That is why every examination is an invitation to look again.</p>
           </div>
         </section>
       </main>
