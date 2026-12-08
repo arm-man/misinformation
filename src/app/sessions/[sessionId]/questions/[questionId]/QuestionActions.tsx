@@ -51,6 +51,8 @@ export default function QuestionActions({ questionId, questionText, choices, sec
       });
       if (!response.ok) throw new Error("Feedback could not be saved. Please try again.");
       setSubmitted(true);
+      setReportIssue(false);
+      setMessage("");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Feedback could not be saved. Please try again.");
     } finally {
@@ -80,15 +82,19 @@ export default function QuestionActions({ questionId, questionText, choices, sec
     {section === "feedback" && <section className={styles.panel}>
       <h2 className={styles.sectionTitle}>Question feedback</h2>
       <label className={styles.toggleLabel}>
-        <input type="checkbox" role="switch" checked={reportIssue} onChange={(event) => setReportIssue(event.target.checked)} />
+        <input type="checkbox" role="switch" checked={reportIssue} onChange={(event) => {
+          setReportIssue(event.target.checked);
+          if (event.target.checked) setSubmitted(false);
+        }} />
         Report an issue with this question
       </label>
-      {reportIssue && (submitted ? <p className={styles.success} role="status">Thank you for your feedback.</p> :
+      {submitted && <p className={styles.success} role="status">Thank you for your feedback.</p>}
+      {reportIssue &&
         <form onSubmit={submitFeedback}>
           <p className={styles.muted}>Please describe the issue clearly and include details that will help us review it.</p>
           <textarea className={styles.feedbackArea} aria-label="Question feedback" value={message} onChange={(event) => setMessage(event.target.value)} />
           <div className={styles.formAction}><button className={styles.button} type="submit" disabled={message.trim().length < 5 || pending}>{pending ? "Submitting…" : "Submit"}</button></div>
-        </form>)}
+        </form>}
       {error && <p className={styles.error} role="alert">{error}</p>}
     </section>}
   </>;

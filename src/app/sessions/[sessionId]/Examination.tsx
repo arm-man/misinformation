@@ -85,7 +85,7 @@ export default function Examination({ sessionId, title, initialQuestions }: {
     </section>
     <nav className={styles.navigation} aria-label="Question navigation">
       <div>{index > 0 && <button className={publicStyles.secondaryButton} disabled={pending} onClick={() => { setIndex(index - 1); setSelection(null); setError(""); }}>Previous</button>}</div>
-      <div>{recorded === questions.length && <button className={publicStyles.button} disabled={pending} onClick={finish}>{pending ? "Finishing…" : "Finish Examination"}</button>}</div>
+      <div>{recorded === questions.length && <button className={publicStyles.button} disabled={pending} onClick={finish}>{pending ? "Finishing…" : "Submit Answers"}</button>}</div>
       <div>{question.guess !== null && index < questions.length - 1 && <button className={publicStyles.secondaryButton} disabled={pending} onClick={() => { setIndex(index + 1); setSelection(null); setError(""); }}>Next</button>}</div>
     </nav>
   </>;

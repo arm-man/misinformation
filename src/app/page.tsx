@@ -71,7 +71,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
 
         <section id="about" className={styles.about} aria-labelledby="about-title">
           <div className={styles.aboutCopy}>
-            <span className={styles.eyebrow}>The reason behind this</span>
+            <span className={styles.eyebrow}>The reason behind this website</span>
             <figure className={styles.aboutQuote}>
               <blockquote>
                 <h2 id="about-title"><em>“We fight with one another about shadows only.”</em></h2>
@@ -79,13 +79,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
               <figcaption>— Plato, <em>Republic</em>, Book VII</figcaption>
             </figure>
             <p>We encounter claims every day through conversations, headlines, and the media we trust. Some sound convincing because they fit what we already think. Others are repeated so often that we stop questioning them.</p>
-            <p>{SITE_NAME} is a place to test those assumptions with questions about commonly held misconceptions, especially in news and social media. The goal is curiosity, not a score to define you.</p>
-            <p>Changing our minds is rarely easy. But facts matter, especially when we take the time to examine the sources, consider the context, and question what we thought we knew. That is why every examination is an invitation to look again.</p>
+            <p>{SITE_NAME} is a place to test those assumptions through provoking questions about commonly held misconceptions, especially those found in the news and social media. The goal is curiosity, not a score to define you.</p>
+            <p>Changing our minds is rarely easy. But facts matter, especially when we take the time to examine the sources, consider the context, and reflect upon what we thought we knew. That is why every question is an invitation to look again.</p>
           </div>
         </section>
       </main>
 
-      <footer className={styles.footer}><span>{SITE_NAME}</span><span>A little more curiosity, a little less certainty.</span></footer>
+      <footer className={styles.footer}><span>{SITE_NAME}</span><span>A little less certainty, a little more curiosity.</span></footer>
     </div>
   );
 }
