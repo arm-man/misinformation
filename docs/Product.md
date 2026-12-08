@@ -180,6 +180,8 @@ The Feedback page will have the following content:
 ## Log and Feedback Notification
 
 - Whenever an entry is added to the log, question_feedback, or general_feedback tables, an email is sent to LOG_EMAIL_TO with details of the event.
+- Question feedback sends only one email, with subject `New question feedback added to The Cave`, including the Student, Question, Subject, and feedback text. Keep the informational log entry, but suppress its separate email.
+- General feedback sends only one feedback email, with subject `New general feedback added to The Cave`, including the Student and feedback text. Keep the feedback and optional email-save log entries, but suppress their separate emails for this submission. Separate Student-creation notifications still apply.
 - All logging is best effort: a problem with adding a log message must not prevent the code from continuing as expected.
 
 ## Administration Area

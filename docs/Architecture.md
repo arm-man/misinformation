@@ -291,6 +291,8 @@ Do not create a custom error-handling framework.
 Write server-side errors and operational warnings to the PostgreSQL `logs` table when the database is available. Errors use the default `error` severity; warnings use severity `warning`. If database logging fails, write the error to the server console without retrying the database write.
 All application-created log inserts use the server-only `writeLog` helper in `src/server/log.ts`. After each row commits, it makes a best-effort attempt to email its exact message through Resend to `LOG_EMAIL_TO`, from `The Cave <logs@thecave.website>`, with the subject `New log added to The Cave`. Email failures (including missing configuration) are written to the server console and must not fail or roll back the operation that created the log. Each send has a five-second timeout and no retries. Do not introduce another logging, monitoring, tracing, or observability service.
 
+For question and general feedback, pass `notify = false` through `writePublicLog` to `writeLog` so informational rows are saved without duplicate emails, including an email-save row when general feedback supplies contact details. The Route Handlers send the detailed feedback notifications with subjects `New question feedback added to The Cave` and `New general feedback added to The Cave`; other log calls retain email notification by default. Separate Student-creation notifications remain unchanged.
+
 ## Testing
 
 Testing should concentrate on logic where mistakes would affect product behavior.

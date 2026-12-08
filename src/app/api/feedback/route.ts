@@ -26,9 +26,10 @@ export async function POST(request: Request): Promise<Response> {
     if (!existing) cookieStore.set(studentCookieOptions(student.key));
     // Use the newly saved email when this submission also updates contact details.
     const studentLabel = describeStudent({ ...student, email: email ?? student.email });
-    if (email) await writePublicLog(`${studentLabel} saved their email address.`);
-    await writePublicLog(`${studentLabel} submitted general feedback.`);
-    await sendNotification(`General feedback from ${studentLabel}:\n\n${message}`, "New general feedback added to Misinformation");
+    // The detailed feedback email includes contact details, so these logs need no separate emails.
+    if (email) await writePublicLog(`${studentLabel} saved their email address.`, "info", false);
+    await writePublicLog(`${studentLabel} submitted general feedback.`, "info", false);
+    await sendNotification(`General feedback from ${studentLabel}:\n\n${message}`, "New general feedback added to The Cave");
     return new Response(null, { status: 200 });
   } catch (error) {
     return unexpectedPublicError("Could not submit general feedback", error);

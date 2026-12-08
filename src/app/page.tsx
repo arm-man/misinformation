@@ -42,7 +42,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
       </header>
 
       <main>
-        {emailSaved && hasEmail && <p className={styles.savedNotice} role="status">Your email has been saved. We’ll notify you when new subjects are available.</p>}
+        {emailSaved && hasEmail && <p className={styles.savedNotice} role="status">Your email has been saved.</p>}
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
             <span className={styles.eyebrow}>A closer look at what we believe</span>
@@ -58,7 +58,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
         <section id="examinations" className={styles.examinations} aria-labelledby="examinations-title">
           <div className={styles.sectionHeading}>
             <div>
-              <span className={styles.eyebrow}>Begin your examination</span>
+              <span className={styles.eyebrow}>Curiosity starts here</span>
               <h2 id="examinations-title">Choose a subject</h2>
             </div>
             <p>Test your knowledge of common misconceptions. Your progress is saved automatically.</p>

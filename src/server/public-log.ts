@@ -6,9 +6,9 @@ export function describeStudent(student: { id: number; email: string | null }): 
   return student.email || `Student ${student.id} (no email provided)`;
 }
 
-export async function writePublicLog(message: string, severity: "error" | "warning" | "info" = "info"): Promise<void> {
+export async function writePublicLog(message: string, severity: "error" | "warning" | "info" = "info", notify = true): Promise<void> {
   try {
-    await writeLog(message, severity);
+    await writeLog(message, severity, notify);
   } catch {
     console.error("Could not write a public event to the logs table.");
   }

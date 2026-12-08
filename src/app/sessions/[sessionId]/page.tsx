@@ -73,7 +73,7 @@ export default async function SessionPage({ params, searchParams }: {
         </td></tr></tfoot>
       </table></div>
     </section>
-    {saved && <p className={styles.success} role="status">Your email has been saved. We’ll notify you when new subjects are available.</p>}
+    {saved && <p className={styles.success} role="status">Your email has been saved.</p>}
     {!student.email && <EmailForm returnTo={`/sessions/${session.id}`} showEyebrow={false} variant="results" />}
     <section className={`${styles.panel} ${sessionStyles.resultsFeedback}`}>
       <h2 className={styles.sectionTitle}>Help us improve</h2>

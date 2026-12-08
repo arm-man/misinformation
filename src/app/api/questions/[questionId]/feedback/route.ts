@@ -25,8 +25,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ que
     await saveQuestionFeedback(student.id, questionId, message);
     const studentLabel = describeStudent(student);
     const questionLabel = `"${question.short_title}" in "${question.subject_title}"`;
-    await writePublicLog(`${studentLabel} submitted feedback on the question ${questionLabel}.`);
-    await sendNotification(`Feedback from ${studentLabel} on the question ${questionLabel}:\n\n${message}`, "New question feedback added to Misinformation");
+    // The detailed feedback email below is the only notification for this event.
+    await writePublicLog(`${studentLabel} submitted feedback on the question ${questionLabel}.`, "info", false);
+    await sendNotification(`Feedback from ${studentLabel} on the question ${questionLabel}:\n\n${message}`, "New question feedback added to The Cave");
     return new Response(null, { status: 200 });
   } catch (error) {
     return unexpectedPublicError("Could not submit question feedback", error);

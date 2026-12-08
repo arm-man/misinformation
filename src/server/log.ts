@@ -3,11 +3,11 @@ import "server-only";
 import { Resend } from "resend";
 import { pool } from "./db";
 
-export async function writeLog(message: string, severity: "error" | "warning" | "info" = "error"): Promise<void> {
+export async function writeLog(message: string, severity: "error" | "warning" | "info" = "error", notify = true): Promise<void> {
   await pool.query("INSERT INTO logs (severity, message) VALUES ($1, $2)", [severity, message]);
 
   // The pool query commits before email is attempted; delivery cannot roll back the log.
-  await sendNotification(message);
+  if (notify) await sendNotification(message);
 }
 
 export async function sendNotification(message: string, subject = "New log added to The Cave"): Promise<void> {

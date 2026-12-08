@@ -2,6 +2,7 @@ import "server-only";
 
 import { randomBytes } from "node:crypto";
 import { pool } from "./db";
+import { sendNotification } from "./log";
 
 export const STUDENT_COOKIE_NAME = "misinformation_student";
 const STUDENT_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
@@ -38,7 +39,13 @@ export async function createStudent(email: string | null = null): Promise<Studen
         "INSERT INTO students (key, email) VALUES ($1, $2) RETURNING id, key, email, guidelines_read",
         [key, email],
       );
-      return result.rows[0];
+      const student = result.rows[0];
+      // Notify only after insertion succeeds, without creating a logs-table entry.
+      const message = student.email
+        ? `Student id ${student.id} created with email: ${student.email}.`
+        : `Student id ${student.id} created.`;
+      await sendNotification(message, "New student created in The Cave");
+      return student;
     } catch (error) {
       if (!isKeyCollision(error)) throw error;
     }
