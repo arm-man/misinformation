@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>The Cave</title>
+  <rect width="64" height="64" rx="14" fill="#315a78" />
+  <path d="M14 52V31c0-14 7-22 18-22s18 8 18 22v21Z" fill="#f7f3ed" />
+  <path d="M25 52V33c0-8 4-13 10-13s10 5 10 13v19Z" fill="#315a78" />
+  <circle cx="34" cy="38" r="4.5" fill="#b18a55" />
+</svg>
