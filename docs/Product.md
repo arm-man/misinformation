@@ -50,6 +50,15 @@ These values should be defined in globals.css.
 - On insertion of the Key to the server/database, if a Key collision occurs, the application will generate a replacement key and retry the insertion.
 - The cookie shall have an expiration of 365 days.
 
+## Student Geography
+
+- Automatically obtain approximate Student geography from Vercel request headers during existing Student creation and retrieval workflows. It represents the Student's internet connection and does not necessarily represent their residence.
+- Store the available country, region, city, and postal code. Update the stored geography when a change is detected, including when a previously missing field becomes available. Preserve unavailable values unless a changed, previously known country, region, or city makes subordinate values inconsistent; see `Database.md` for the merge rules.
+- Unavailable or invalid headers must not disrupt normal Student use, including local development. When all headers are unavailable or geography is unchanged, do not write geography or add a geography log.
+- Include all four geography fields, including nulls, in the single informational Student-creation log and its existing creation notification. Do not add a separate geography event for creation.
+- After successfully populating an existing Student's first geography, add an informational log stating that geography has been populated, including the Student identifier and all four fields. For later changes, explicitly state that geography has changed and include the identifier and all four fields in both old and new geography. Failed updates must not generate a success log.
+- Do not collect, persist, or log the Student's IP address. No browser requests, polling, external geography services, or user interface changes are required.
+
 ## Site-mode
 
 - The name of the website and its wordmark are controlled by a feature toggle called site-mode with two options: misinformation-examination or the-cave.

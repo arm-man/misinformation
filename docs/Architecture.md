@@ -293,6 +293,8 @@ All application-created log inserts use the server-only `writeLog` helper in `sr
 
 For question and general feedback, pass `notify = false` through `writePublicLog` to `writeLog` so informational rows are saved without duplicate emails, including an email-save row when general feedback supplies contact details. The Route Handlers send the detailed feedback notifications with subjects `New question feedback added to The Cave` and `New general feedback added to The Cave`; other log calls retain email notification by default. Separate Student-creation notifications remain unchanged.
 
+Student creation writes one informational row containing the existing creation message plus all four geography fields as JSON, using `writePublicLog` with `notify = false`, then sends that same message with the existing subject `New student created in The Cave`. This preserves a single creation notification. Existing-Student geography population/change events use ordinary informational `writePublicLog` calls after persistence, with explicit JSON geography snapshots inside the message; see `Product.md` and `Database.md` for event and merge rules.
+
 ## Testing
 
 Testing should concentrate on logic where mistakes would affect product behavior.
