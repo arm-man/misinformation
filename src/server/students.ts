@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { pool } from "./db";
 import { sendNotification } from "./log";
 import { describeStudent, writePublicLog } from "./public-log";
+import { recordStudentActivity } from "./student-activity";
 import type { StudentGeography } from "./student-geography";
 import {
   getStudentGeography, hasStudentGeography, isSameStudentGeography,
@@ -14,7 +15,9 @@ import {
 export const STUDENT_COOKIE_NAME = "misinformation_student";
 const STUDENT_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
-export type Student = StudentGeography & { id: number; key: string; email: string | null; guidelines_read: boolean };
+export type Student = StudentGeography & {
+  id: number; key: string; email: string | null; guidelines_read: boolean; last_active_at: Date;
+};
 
 export function studentCookieOptions(key: string) {
   return {
@@ -31,12 +34,13 @@ export function studentCookieOptions(key: string) {
 export async function findStudent(key: string | undefined): Promise<Student | null> {
   if (!key || !/^[0-9a-f]{16}$/.test(key)) return null;
   const result = await pool.query<Student>(
-    `SELECT id, key, email, guidelines_read, country_code, region_code, city, postal_code
+    `SELECT id, key, email, guidelines_read, last_active_at, country_code, region_code, city, postal_code
      FROM students WHERE key = $1`,
     [key],
   );
   const student = result.rows[0];
   if (!student) return null;
+  await recordStudentActivity(student);
   const incoming = readStudentGeography(await headers());
   if (!hasStudentGeography(incoming)) return student;
   const oldGeography = getStudentGeography(student);
@@ -50,7 +54,7 @@ export async function findStudent(key: string | undefined): Promise<Student | nu
        WHERE id = $5
          AND country_code IS NOT DISTINCT FROM $6 AND region_code IS NOT DISTINCT FROM $7
          AND city IS NOT DISTINCT FROM $8 AND postal_code IS NOT DISTINCT FROM $9
-       RETURNING id, key, email, guidelines_read, country_code, region_code, city, postal_code`,
+       RETURNING id, key, email, guidelines_read, last_active_at, country_code, region_code, city, postal_code`,
       [newGeography.country_code, newGeography.region_code, newGeography.city, newGeography.postal_code,
         student.id, oldGeography.country_code, oldGeography.region_code, oldGeography.city, oldGeography.postal_code],
     );
@@ -81,7 +85,7 @@ export async function createStudent(email: string | null = null): Promise<Studen
       const result = await pool.query<Student>(
         `INSERT INTO students (key, email, country_code, region_code, city, postal_code)
          VALUES ($1, $2, $3, $4, $5, $6)
-         RETURNING id, key, email, guidelines_read, country_code, region_code, city, postal_code`,
+         RETURNING id, key, email, guidelines_read, last_active_at, country_code, region_code, city, postal_code`,
         [key, email, geography.country_code, geography.region_code, geography.city, geography.postal_code],
       );
       const student = result.rows[0];

@@ -50,6 +50,12 @@ These values should be defined in globals.css.
 - On insertion of the Key to the server/database, if a Key collision occurs, the application will generate a replacement key and retry the insertion.
 - The cookie shall have an expiration of 365 days.
 
+## Returning Students
+
+- Every successful `findStudent` lookup, from a page or any existing Student API, checks for a return. The lookup counts even if a later part of the request fails. Student creation and missing or invalid identities do not record returns.
+- After at least 60 minutes since `last_active_at`, atomically update that timestamp and add an informational return log using the shared Student label. Earlier activity changes neither the timestamp nor the log. This tracks recorded activity, so a continuously active Student can generate a return once every 60 minutes.
+- Include elapsed time from the previous timestamp, rounded down without seconds, using at most the two largest non-zero units among days, hours, and minutes with correct singular/plural forms (for example, `1 day and 3 hours`). Tracking failures must not prevent Student retrieval.
+
 ## Student Geography
 
 - Automatically obtain approximate Student geography from Vercel request headers during existing Student creation and retrieval workflows. It represents the Student's internet connection and does not necessarily represent their residence.

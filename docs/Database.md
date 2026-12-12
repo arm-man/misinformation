@@ -44,6 +44,7 @@ Stores one row for each Student.
 | `city` | `varchar(50)` | Yes | Approximate city from URL-decoded `x-vercel-ip-city`. |
 | `postal_code` | `varchar(12)` | Yes | Approximate postal code from `x-vercel-ip-postal-code`, retained as text. |
 | `created_at` | `timestamptz` | No | Student creation time. Use DEFAULT NOW().|
+| `last_active_at` | `timestamptz` | No | Last recorded activity. Use `DEFAULT CURRENT_TIMESTAMP`; existing Students were initialized from `created_at`. |
 
 Constraints:
 
@@ -58,6 +59,8 @@ Header values are trimmed; empty, malformed, or overlong values become `NULL` wi
 On retrieval, merge available geography with stored values. Missing fields retain their stored values unless a previously known country changes (clear unavailable region, city, and postal code), region changes (clear unavailable city and postal code), or city changes (clear unavailable postal code). Filling a previously unknown parent alone does not invalidate stored children. Skip the update when all headers are unavailable or the merged geography is unchanged. Otherwise, use one parameterized update with `RETURNING` and a null-safe comparison against the previously selected geography. If another request has already changed that snapshot, skip the stale write and its log; a later request can reconcile geography. An update failure is logged best effort and does not prevent Student retrieval.
 
 After successful persistence, log initial geography population or a geography change as defined in `Product.md`. Use the returned database values for the new geography. No additional geography lookup query is needed.
+
+Student retrieval includes `last_active_at` in its existing query. `recordStudentActivity` skips additional database work below the return threshold defined in `Product.md`. Qualifying requests use a short transaction to recheck eligibility with database time and `SELECT ... FOR UPDATE`, then update the timestamp and insert its log through the same client. Concurrent requests recheck the updated row; a failed insert rolls back the timestamp. Email is attempted only after commit and client release; tracking failures go to the server console without interrupting retrieval.
 
 ### `subjects`
 

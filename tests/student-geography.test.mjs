@@ -65,7 +65,7 @@ for (const postalCode of ["02108", "SW1A 1AA", "H2X 1Y4", "12345-6789", "00100",
 function studentWorkflow({ storedGeography = boston, incoming = {}, found = true,
   failUpdate = false, failInsert = false, failLog = false, concurrentGeography, persistedGeography,
   collisions = 0 } = {}) {
-  let stored = found ? { id: 7, key, email: null, guidelines_read: false, ...storedGeography } : null;
+  let stored = found ? { id: 7, key, email: null, guidelines_read: false, last_active_at: new Date(), ...storedGeography } : null;
   const events = [];
   const pool = {
     async query(sql, values) {
@@ -77,7 +77,7 @@ function studentWorkflow({ storedGeography = boston, incoming = {}, found = true
           collisions -= 1;
           throw { code: "23505", constraint: "students_key_key" };
         }
-        stored = { id: 7, key: values[0], email: values[1], guidelines_read: false,
+        stored = { id: 7, key: values[0], email: values[1], guidelines_read: false, last_active_at: new Date(),
           country_code: values[2], region_code: values[3], city: values[4], postal_code: values[5] };
         return { rows: [{ ...stored }] };
       }
@@ -102,10 +102,14 @@ function studentWorkflow({ storedGeography = boston, incoming = {}, found = true
     },
   };
   const publicLog = loadServerModule("public-log", { "server-only": {}, "./log": log });
+  const activity = loadServerModule("student-activity", {
+    "server-only": {}, "./db": { pool }, "./log": log, "./public-log": publicLog,
+  });
   const students = loadServerModule("students", {
     "server-only": {}, "node:crypto": { randomBytes: () => Buffer.from(key, "hex") },
     "next/headers": { headers: async () => requestHeaders(incoming) },
     "./db": { pool }, "./log": log, "./public-log": publicLog, "./student-geography": geography,
+    "./student-activity": activity,
   });
   return { students, events, getStored: () => stored };
 }
@@ -175,7 +179,7 @@ for (const [name, storedGeography, incoming, expected, eventKind] of [
     assert.equal(events.filter((event) => event.type === "email").length, eventKind ? 1 : 0);
     if (eventKind) {
       assert.equal(logs[0].severity, "info");
-      assert.ok(logs[0].message.includes(`Student id 7 geography has ${eventKind === "populated" ? "been populated" : "changed"}.`));
+      assert.ok(logs[0].message.includes(`Student 7 (no email provided) geography has ${eventKind === "populated" ? "been populated" : "changed"}.`));
       assert.ok(logs[0].message.includes(JSON.stringify(expected)));
       if (eventKind === "changed") assert.ok(logs[0].message.includes(`Old geography: ${JSON.stringify(storedGeography)}`));
       assert.equal(events[1].type, "query");
@@ -196,7 +200,7 @@ test("failed geography update preserves retrieval and emits no successful geogra
   const logs = events.filter((event) => event.type === "log");
   assert.equal(logs.length, 1);
   assert.equal(logs[0].severity, "error");
-  assert.equal(logs[0].message, "Could not update geography for Student id 7. Error type: Error.");
+  assert.equal(logs[0].message, "Could not update geography for Student 7 (no email provided). Error type: Error.");
 });
 
 test("logged new geography comes from the database RETURNING values", async () => {

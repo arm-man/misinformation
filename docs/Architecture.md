@@ -297,6 +297,8 @@ For question and general feedback, pass `notify = false` through `writePublicLog
 
 Student creation writes one informational row containing the existing creation message plus all four geography fields as JSON, using `writePublicLog` with `notify = false`, then sends that same message with the existing subject `New student created in The Cave`. This preserves a single creation notification. Existing-Student geography population/change events use ordinary informational `writePublicLog` calls after persistence, with explicit JSON geography snapshots inside the message; see `Product.md` and `Database.md` for event and merge rules.
 
+Returning-Student tracking passes its transaction client to `writeLog`, which defers email to the caller whenever a client is supplied. The activity function sends the notification after committing and releasing the client; ordinary log calls retain their existing behavior.
+
 ## Testing
 
 Testing should concentrate on logic where mistakes would affect product behavior.
