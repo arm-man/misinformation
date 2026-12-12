@@ -3,7 +3,7 @@ import "server-only";
 import { writeLog } from "./log";
 
 export function describeStudent(student: { id: number; email: string | null }): string {
-  return student.email || `Student ${student.id} (no email provided)`;
+  return `Student ${student.id} (${student.email || "no email provided"})`;
 }
 
 export async function writePublicLog(message: string, severity: "error" | "warning" | "info" = "info", notify = true): Promise<void> {

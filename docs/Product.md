@@ -188,6 +188,7 @@ The Feedback page will have the following content:
 
 ## Log and Feedback Notification
 
+- New log messages identifying a Student by ID must also include their email address when available. Reuse email information already returned by Student queries; Guests remain identifiable by ID. Shared Student labels use `Student N (email@example.com)` or `Student N (no email provided)`.
 - Whenever an entry is added to the log, question_feedback, or general_feedback tables, an email is sent to LOG_EMAIL_TO with details of the event.
 - Question feedback sends only one email, with subject `New question feedback added to The Cave`, including the Student, Question, Subject, and feedback text. Keep the informational log entry, but suppress its separate email.
 - General feedback sends only one feedback email, with subject `New general feedback added to The Cave`, including the Student and feedback text. Keep the feedback and optional email-save log entries, but suppress their separate emails for this submission. Separate Student-creation notifications still apply.

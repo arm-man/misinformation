@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import { headers } from "next/headers";
 import { pool } from "./db";
 import { sendNotification } from "./log";
-import { writePublicLog } from "./public-log";
+import { describeStudent, writePublicLog } from "./public-log";
 import type { StudentGeography } from "./student-geography";
 import {
   getStudentGeography, hasStudentGeography, isSameStudentGeography,
@@ -58,15 +58,16 @@ export async function findStudent(key: string | undefined): Promise<Student | nu
   } catch (error) {
     // Geography is supplementary; its failure must not prevent normal Student retrieval.
     const kind = error instanceof Error ? error.name : "UnknownError";
-    await writePublicLog(`Could not update geography for Student id ${student.id}. Error type: ${kind}.`, "error");
+    await writePublicLog(`Could not update geography for ${describeStudent(student)}. Error type: ${kind}.`, "error");
     return student;
   }
   // Another request may have changed this snapshot already. Avoid stale writes and duplicate logs.
   if (!updated) return student;
   const persisted = JSON.stringify(getStudentGeography(updated));
+  const studentLabel = describeStudent(updated);
   const message = hasStudentGeography(oldGeography)
-    ? `Student id ${student.id} geography has changed. Old geography: ${JSON.stringify(oldGeography)}. New geography: ${persisted}.`
-    : `Student id ${student.id} geography has been populated. Geography: ${persisted}.`;
+    ? `${studentLabel} geography has changed. Old geography: ${JSON.stringify(oldGeography)}. New geography: ${persisted}.`
+    : `${studentLabel} geography has been populated. Geography: ${persisted}.`;
   await writePublicLog(message, "info");
   return updated;
 }

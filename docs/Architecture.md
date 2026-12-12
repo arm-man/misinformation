@@ -288,6 +288,8 @@ Do not create a custom error-handling framework.
 
 ## Logging and Monitoring
 
+Use `describeStudent` in `src/server/public-log.ts` for shared Student labels in event and error messages. It retains the Student ID and includes the email when available, using the already retrieved Student data without another database query. The identity requirement is defined in `Product.md`.
+
 Write server-side errors and operational warnings to the PostgreSQL `logs` table when the database is available. Errors use the default `error` severity; warnings use severity `warning`. If database logging fails, write the error to the server console without retrying the database write.
 All application-created log inserts use the server-only `writeLog` helper in `src/server/log.ts`. After each row commits, it makes a best-effort attempt to email its exact message through Resend to `LOG_EMAIL_TO`, from `The Cave <logs@thecave.website>`, with the subject `New log added to The Cave`. Email failures (including missing configuration) are written to the server console and must not fail or roll back the operation that created the log. Each send has a five-second timeout and no retries. Do not introduce another logging, monitoring, tracing, or observability service.
 
