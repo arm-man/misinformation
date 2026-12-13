@@ -1,5 +1,6 @@
 main.examinationMain { padding-top: 12px; }
 section.resultsFeedback { background: var(--soft-accent); }
+.resultsFeedback > p { max-width: none; }
 .resultsFeedbackAction { text-align: center; }
 h1.examinationTitle { margin-top: 0; margin-bottom: 6px; }
 .progress { color: var(--muted-text); font-weight: 700; margin: 0 0 8px; }
@@ -24,7 +25,7 @@ h1.examinationTitle { margin-top: 0; margin-bottom: 6px; }
 .resultsStats dt { color: var(--muted-text); font-size: .85rem; }
 .resultsStats dd { order: -1; margin: 0; color: var(--primary-blue); font: 400 2rem/1.1 Georgia, serif; }
 .resultsStats dd.incorrectCount { color: var(--error); }
-.resultsDate { margin: 0; color: var(--muted-text); font-size: .9rem; line-height: 1.5; }
+.resultsDate { margin: 0; color: var(--muted-text); font-size: .9rem; }
 @media (max-width: 600px) {
   /* Wrap long answers within readable columns instead of expanding to their full text width. */
   table.resultsTable { width: 100%; min-width: 24rem; table-layout: fixed; font-size: .875rem; line-height: 1.45; }

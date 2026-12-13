@@ -3,15 +3,16 @@
 .wordmark strong { display: block; font-size: 1.1rem; }
 .mark { width: 38px; height: 38px; display: grid; place-items: center; border: 2px solid var(--primary-blue); border-radius: 50%; color: var(--primary-blue); font: bold 1.5rem Georgia, serif; }
 .main { max-width: 1140px; margin: 0 auto; padding: 44px 24px 100px; }
+.main p { line-height: 1.4; }
 main.questionMain { padding-top: 4px; }
 .eyebrow { color: var(--accent-brown); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .title { font: 400 clamp(2.4rem, 5vw, 4rem)/1.13 Georgia, serif; letter-spacing: -.04em; margin: 13px 0 20px; }
-.lead { color: var(--muted-text); line-height: 1.7; font-size: 1.08rem; max-width: 690px; }
+.lead { color: var(--muted-text); font-size: 1.08rem; max-width: 690px; }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 32px; margin: 30px 0; }
 .sectionTitle { font: 400 1.75rem Georgia, serif; margin: 0 0 16px; }
 .questionMain .panel { padding: 20px; margin: 16px 0; border-radius: 8px; line-height: 1.6; }
 .questionMain .sectionTitle { margin: 0 0 12px; font-size: 1.5rem; }
-.questionMain .panel p { margin: 12px 0 0; line-height: 1.6; }
+.questionMain .panel p { margin: 12px 0 0; }
 .questionMain .panel > .prose { margin: 0; }
 .questionMain .aiButtons { margin-top: 0; }
 .button { min-height: 46px; border: 0; border-radius: 4px; background: var(--primary-blue); color: white; font: inherit; font-weight: 700; padding: 11px 20px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
@@ -47,7 +48,7 @@ main.questionMain { padding-top: 4px; }
 .stat.correctAnswer { background: #e8f1e9; }
 .answerBox .answerText { font-size: 1.3rem; line-height: 1.35; margin-top: 5px; }
 .stat span { color: var(--muted-text); font-size: .85rem; }
-.prose { line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; }
 .feedbackArea { width: 100%; min-height: 170px; padding: 14px; border: 1px solid var(--border); border-radius: 4px; background: white; color: var(--foreground); font: inherit; line-height: 1.6; resize: vertical; }
 .toggleLabel { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 700; }
 .toggleLabel input { appearance: none; width: 45px; height: 26px; border: 1px solid var(--border); border-radius: 20px; background: var(--soft-accent); position: relative; cursor: pointer; flex: none; }
@@ -69,7 +70,6 @@ main.questionMain { padding-top: 4px; }
   .header { padding-top: 16px; padding-bottom: 16px; }
   .main { padding-top: 26px; padding-bottom: 60px; }
   .title { margin-top: 8px; margin-bottom: 14px; }
-  .lead { line-height: 1.55; }
   .panel { padding: 24px; margin-top: 20px; margin-bottom: 20px; }
   .sectionTitle { margin-bottom: 12px; }
   .back { margin-bottom: 14px; }

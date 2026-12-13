@@ -77,7 +77,7 @@ export default async function SessionPage({ params, searchParams }: {
     {!student.email && <EmailForm returnTo={`/sessions/${session.id}`} showEyebrow={false} variant="results" />}
     <section className={`${styles.panel} ${sessionStyles.resultsFeedback}`}>
       <h2 className={styles.sectionTitle}>Help us improve</h2>
-      <p className={styles.lead}>Share your thoughts on this examination or suggest a new topic.</p>
+      <p className={styles.lead}>We&apos;d love to read your feedback, improvement suggestions, or proposals for new topics and questions.</p>
       <div className={sessionStyles.resultsFeedbackAction}><Link className={styles.button} href={`/feedback?returnTo=${encodeURIComponent(`/sessions/${session.id}`)}`}>Give feedback</Link></div>
     </section>
   </main></>;
