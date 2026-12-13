@@ -26,8 +26,14 @@ function toQuestion(row: Question): Question {
 }
 
 export async function getAdminSubjects(): Promise<Subject[]> {
-  const result = await pool.query<Subject>("SELECT id, title, is_active FROM subjects ORDER BY title, id");
-  return result.rows.map((row) => ({ id: row.id, title: row.title, is_active: row.is_active }));
+  const result = await pool.query<Subject>(
+    `SELECT subjects.id, subjects.title, subjects.is_active,
+            COUNT(sessions.completed_at)::int AS completed_sessions
+     FROM subjects LEFT JOIN sessions ON sessions.subject_id = subjects.id
+     GROUP BY subjects.id, subjects.title, subjects.is_active
+     ORDER BY subjects.title, subjects.id`,
+  );
+  return result.rows;
 }
 
 export async function updateAdminSubjectActive(subjectId: number, isActive: boolean): Promise<boolean> {
@@ -40,12 +46,20 @@ export async function updateAdminSubjectActive(subjectId: number, isActive: bool
 
 export async function getAdminQuestionTitles(): Promise<QuestionTitle[]> {
   const result = await pool.query<QuestionTitle>(
-    "SELECT id, subject_id, short_title, is_active, political_leaning FROM questions ORDER BY id ASC",
+    `SELECT q.id, q.subject_id, q.short_title, q.is_active, q.political_leaning, q.answer,
+            ARRAY[
+              COUNT(*) FILTER (WHERE sq.choice = 0),
+              COUNT(*) FILTER (WHERE sq.choice = 1),
+              COUNT(*) FILTER (WHERE sq.choice = 2),
+              COUNT(*) FILTER (WHERE sq.choice = 3),
+              COUNT(*) FILTER (WHERE sq.choice = 4)
+            ]::int[] AS choice_counts
+     FROM questions q
+     LEFT JOIN session_questions sq ON sq.question_id = q.id AND sq.choice IS NOT NULL
+     GROUP BY q.id
+     ORDER BY q.id`,
   );
-  return result.rows.map((row) => ({
-    id: row.id, subject_id: row.subject_id, short_title: row.short_title,
-    is_active: row.is_active, political_leaning: row.political_leaning,
-  }));
+  return result.rows;
 }
 
 export async function subjectExists(subjectId: number): Promise<boolean> {

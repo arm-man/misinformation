@@ -20,6 +20,14 @@ const POLITICAL_LEANINGS: Record<PoliticalLeaning, { label: string; className: s
 
 type Draft = Omit<QuestionInput, "choice3" | "choice4"> & { choice3: string; choice4: string };
 
+function questionStatistics({ answer, choice_counts }: QuestionTitle): string {
+  const [skipped, ...attempts] = choice_counts;
+  const attempted = attempts.reduce((total, count) => total + count, 0);
+  const correct = choice_counts[answer];
+  const percentage = attempted ? `${Math.round(100 * correct / attempted)}%` : "—";
+  return `${percentage} (${correct}/${attempted}), ${skipped} skipped`;
+}
+
 function draftFrom(question: QuestionInput): Draft {
   return {
     short_title: question.short_title,
@@ -59,7 +67,7 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
   const [savingSubjectId, setSavingSubjectId] = useState<number | null>(null);
   const [subjectStatus, setSubjectStatus] = useState("");
   const [questionTitles, setQuestionTitles] = useState(initialQuestionTitles);
-  const [subjectId, setSubjectId] = useState("");
+  const [subjectId, setSubjectId] = useState<number | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [position, setPosition] = useState(-1);
   const [draft, setDraft] = useState<Draft>(draftFrom(EMPTY_QUESTION));
@@ -89,38 +97,38 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
     setSaveFailed(false);
   }
 
-  async function selectSubject(value: string, questionId?: number) {
-    if (isLocked) return;
-    setSubjectId(value);
+  function backToQuestions() {
+    setSubjectId(null);
     setQuestions([]);
     setPosition(-1);
     setDraft(draftFrom(EMPTY_QUESTION));
     setError("");
-    setSaveFailed(false);
-    if (!value) return;
+  }
+
+  async function openQuestion(subjectId: number, questionId: number | null) {
+    if (isLocked) return;
+    setError("");
+    setSubjectStatus("");
     setPending(true);
     try {
-      const response = await fetch(`/api/admin/subjects/${value}/questions`, { cache: "no-store" });
+      const response = await fetch(`/api/admin/subjects/${subjectId}/questions`, { cache: "no-store" });
       if (!response.ok) {
-        setSubjectId("");
         setError(await responseError(response));
         return;
       }
       const loaded: Question[] = await response.json();
-      setQuestions(loaded);
-      // The directory opens the chosen Question; the dropdown still opens the last one.
-      const nextPosition = questionId === undefined
-        ? Math.max(0, loaded.length - 1)
+      const nextPosition = questionId === null
+        ? loaded.length
         : loaded.findIndex((question) => question.id === questionId);
       if (nextPosition === -1) {
-        setSubjectId("");
         setError("That Question is no longer available. Please reload the page.");
         return;
       }
+      setSubjectId(subjectId);
+      setQuestions(loaded);
       setPosition(nextPosition);
       setDraft(draftFrom(loaded[nextPosition] ?? EMPTY_QUESTION));
     } catch {
-      setSubjectId("");
       setError("Could not load Questions. Please try again.");
     } finally {
       setPending(false);
@@ -152,12 +160,14 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
         return;
       }
       const saved: Question = await response.json();
-      // Keep the directory current when returning to the unselected Subject view.
+      // Keep the directory current when returning from the editor.
       setQuestionTitles((current) => [
         ...current.filter((question) => question.id !== saved.id),
         {
           id: saved.id, subject_id: saved.subject_id, short_title: saved.short_title,
           is_active: saved.is_active, political_leaning: saved.political_leaning,
+          answer: saved.answer,
+          choice_counts: current.find((question) => question.id === saved.id)?.choice_counts ?? [0, 0, 0, 0, 0],
         },
       ].sort((first, second) => first.id - second.id));
       if (isNew) {
@@ -236,15 +246,6 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
           <button type="button" className={styles.secondary} onClick={signOut} disabled={pending}>Sign out</button>
         </header>
 
-        <div className={styles.subjectRow}>
-          <label htmlFor="admin-subject">Subject</label>
-          <select id="admin-subject" value={subjectId} disabled={isLocked}
-            onChange={(event) => void selectSubject(event.target.value)}>
-            <option value="">Select a Subject</option>
-            {subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.title}</option>)}
-          </select>
-        </div>
-
         {error && <p className={styles.error} role="alert">{error}</p>}
         {subjectStatus && <p className={styles.muted} role="status">{subjectStatus}</p>}
         {pending && savingSubjectId === null && position === -1 && <p className={styles.muted}>Loading Questions…</p>}
@@ -266,7 +267,8 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
                         <span role="img" aria-label={`${blueCount} Blue, ${redCount} Red`}>
                           (<span className={styles.leaningBlue}>{blueCount}</span>/<span className={styles.leaningRed}>{redCount}</span>)
                         </span>{" "}
-                        {activeTitles.length === 1 ? "question" : "questions"}
+                        {activeTitles.length === 1 ? "question" : "questions"},{" "}
+                        {subject.completed_sessions} {subject.completed_sessions === 1 ? "session" : "sessions"} completed
                       </span>
                     </h2>
                     <div className={styles.checkboxRow}>
@@ -277,18 +279,27 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
                       {savingSubjectId === subject.id && <span className={styles.muted} role="status">Saving…</span>}
                     </div>
                   </div>
-                  {titles.length === 0 ? <p className={styles.muted}>No Questions yet.</p> : (
+                  {titles.length === 0 ? (
+                    <div className={styles.navigation}>
+                      <p className={styles.muted}>No Questions yet.</p>
+                      <button type="button" className={styles.secondary} disabled={isLocked}
+                        onClick={() => void openQuestion(subject.id, null)}>Add question</button>
+                    </div>
+                  ) : (
                     <ul className={styles.questionList}>
                       {titles.map((question) => (
                         <li key={question.id}>
                           <button type="button"
                             className={`${styles.questionTitle} ${question.is_active ? "" : styles.inactiveQuestionTitle}`}
                             disabled={isLocked}
-                            onClick={() => void selectSubject(String(subject.id), question.id)}>
+                            onClick={() => void openQuestion(subject.id, question.id)}>
                             <span className={`${styles.leaningBox} ${POLITICAL_LEANINGS[question.political_leaning].className}`}
                               role="img" aria-label={`Political leaning: ${POLITICAL_LEANINGS[question.political_leaning].label}`}
                               title={`Political leaning: ${POLITICAL_LEANINGS[question.political_leaning].label}`} />
-                            <span>{question.short_title}</span>
+                            <span>
+                              <span className={styles.titleText}>{question.short_title}</span>{" "}
+                              <span className={styles.questionStats}>{questionStatistics(question)}</span>
+                            </span>
                           </button>
                         </li>
                       ))}
@@ -300,9 +311,11 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
           </section>
         )}
 
-        {subjectId && position >= 0 && (
+        {subjectId !== null && (
           <form onSubmit={save}>
             <div className={styles.sectionHeading}>
+              <button type="button" className={styles.secondary} disabled={isLocked}
+                onClick={backToQuestions}>Back to questions</button>
               <div>
                 <p className={styles.eyebrow}>{isNew ? "New Question" : `Question ${position + 1} of ${questions.length}`}</p>
                 <h2>{isNew ? "Create a Question" : "Edit Question"}</h2>

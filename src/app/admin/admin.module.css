@@ -45,7 +45,7 @@
 }
 
 .header { padding-bottom: 26px; border-bottom: 1px solid var(--border); }
-.sectionHeading { margin: 34px 0 22px; }
+.sectionHeading { flex-wrap: wrap; margin: 34px 0 22px; }
 
 .badge {
   flex: none;
@@ -56,7 +56,6 @@
   font-size: 0.84rem;
 }
 
-.subjectRow { display: grid; gap: 8px; margin-top: 26px; max-width: 480px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .wide { grid-column: 1 / -1; }
@@ -130,12 +129,12 @@
   color: var(--primary-blue);
   background: transparent;
   text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
+.titleText { text-decoration: underline; text-underline-offset: 3px; }
+.questionStats { display: inline-block; color: var(--muted-text); font-size: 0.9em; font-weight: 400; }
 .panel button.questionTitle:hover:not(:disabled) { background: var(--selection); }
-.panel button.inactiveQuestionTitle { text-decoration: line-through; }
+.inactiveQuestionTitle .titleText { text-decoration: line-through; }
 .actions { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
 
 .statistics { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
@@ -166,7 +165,6 @@
   .login { margin-top: min(6vh, 48px); gap: 10px; }
   .header { padding-bottom: 16px; }
   .sectionHeading { margin-top: 22px; margin-bottom: 16px; }
-  .subjectRow { margin-top: 18px; }
   .grid { gap: 14px 20px; }
   .field { gap: 6px; }
   .actions { margin-top: 22px; padding-top: 16px; }

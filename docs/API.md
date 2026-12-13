@@ -324,7 +324,7 @@ These endpoints use the separate Administration cookie described in `Architectur
 
 ### Load Subjects and Questions
 
-The protected Administration page initially loads the Subject list without selecting a Subject or loading a Question form. The list includes inactive Subjects and Subjects without Questions, with `id`, `title`, and `is_active` for each Subject. After dropdown selection, load the Subject's Questions with a server-side data function, including inactive Questions and ordering them by ascending `id`; display the last Question in that order, or a blank new-Question form if the list is empty. If the selector fetches a different Subject without a full page load, use `GET /api/admin/subjects/{subjectId}/questions` with the same authorization check. Return the Subject's Questions with every `questions` column, or an empty array; return `404` with `SUBJECT_NOT_FOUND` if the Subject does not exist.
+The protected Administration page initially loads the Subject list without selecting a Subject or loading a Question form. The list includes inactive Subjects and Subjects without Questions, with `id`, `title`, and `is_active` for each Subject. Opening a Question title or choosing **Add question** for an empty Subject loads all its Questions in ascending `id` order through `GET /api/admin/subjects/{subjectId}/questions` with the same authorization check. Return the Subject's Questions with every `questions` column, or an empty array; return `404` with `SUBJECT_NOT_FOUND` if the Subject does not exist.
 
 The same authorized page load retrieves only `id`, `subject_id`, `short_title`, `is_active`, and `political_leaning` for the initial directory described in `Product.md`; no additional HTTP endpoint is needed. Selecting a directory title uses the existing GET endpoint above and opens the matching Question instead of the last one.
 
@@ -344,7 +344,7 @@ Question creation and updates also require numeric `political_leaning`: -1 (Blue
 
 `PUT /api/admin/questions/{questionId}` accepts the same editable fields as creation. Ignore no unexpected fields: reject attempts to change `id` or `subject_id` with `400` and `INVALID_QUESTION`. Validate the full Question before updating it. Return `200` with the updated Question, or `404` with `QUESTION_NOT_FOUND` if absent. `is_active` can be changed here. The administrator follows the operational promise in `Product.md` for Questions included in completed Sessions.
 
-The browser calls a Question create or update endpoint only when the Administrator selects **Save**. **Next**, **Previous**, and Subject selection perform no mutation and are disabled while edits are unsaved. After a successful create or update, display the returned saved Question and allow navigation. For failed validation or storage, keep the draft visible and navigation disabled. **Cancel** discards local edits without an API call. Existing error shape and server-side logging rules apply.
+The browser calls a Question create or update endpoint only when the Administrator selects **Save**. **Next**, **Previous**, and **Back to questions** perform no mutation and are disabled while edits are unsaved. After a successful create or update, display the returned saved Question and allow navigation. For failed validation or storage, keep the draft visible and navigation disabled. **Cancel** discards local edits without an API call. Existing error shape and server-side logging rules apply.
 
 ## Server-Rendered Page Data
 
