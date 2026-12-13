@@ -5,6 +5,7 @@ import { sendNotification, writeLog } from "./log";
 import { describeStudent } from "./public-log";
 
 const STUDENT_RETURN_THRESHOLD_MINUTES = 60;
+const SILENT_RETURN_STUDENT_IDS = new Set([5, 22, 23]);
 
 type ActivityStudent = { id: number; email: string | null; last_active_at: Date };
 
@@ -25,7 +26,7 @@ export async function recordStudentActivity(student: ActivityStudent): Promise<v
   try {
     const client = await pool.connect();
     let committed = false;
-    let message: string;
+    let message: string | undefined;
     try {
       await client.query("BEGIN");
       // Recheck the current row under a lock: a concurrent return may have reset the interval.
@@ -44,9 +45,11 @@ export async function recordStudentActivity(student: ActivityStudent): Promise<v
         "UPDATE students SET last_active_at = CURRENT_TIMESTAMP WHERE id = $1 RETURNING last_active_at",
         [student.id],
       );
-      message = `${describeStudent(student)} returned after ${formatElapsedTime(activity.elapsed_minutes)}.`;
-      // A failed log insert must also roll back the timestamp, allowing a later request to retry.
-      await writeLog(message, "info", false, client);
+      if (!SILENT_RETURN_STUDENT_IDS.has(student.id)) {
+        message = `${describeStudent(student)} returned after ${formatElapsedTime(activity.elapsed_minutes)}.`;
+        // A failed log insert must also roll back the timestamp, allowing a later request to retry.
+        await writeLog(message, "info", false, client);
+      }
       await client.query("COMMIT");
       committed = true;
       student.last_active_at = updated.rows[0].last_active_at;
@@ -58,7 +61,7 @@ export async function recordStudentActivity(student: ActivityStudent): Promise<v
       }
     }
     // Release the row lock and commit the log before attempting its best-effort email.
-    await sendNotification(message);
+    if (message) await sendNotification(message);
   } catch {
     // Tracking is supplementary; database/log failures must not prevent Student retrieval.
     console.error(`Could not record activity for ${describeStudent(student)}.`);

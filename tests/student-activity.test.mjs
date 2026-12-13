@@ -139,6 +139,18 @@ for (const [elapsedMinutes, duration] of [
   });
 }
 
+for (const id of [5, 22, 23]) {
+  test(`student ${id} returns without a log or email`, async (context) => {
+    const workflow = studentWorkflow(context, { email: "student@example.com" });
+    workflow.getStored().id = id;
+    const student = await workflow.students.findStudent(key);
+    assert.equal(student.last_active_at.getTime(), Date.now());
+    assert.equal(workflow.getStored().last_active_at.getTime(), Date.now());
+    assert.deepEqual(workflow.logs, []);
+    assert.deepEqual(workflow.emails, []);
+  });
+}
+
 test("each successful return resets the 60-minute interval", async (context) => {
   const workflow = studentWorkflow(context);
   await workflow.students.findStudent(key);
