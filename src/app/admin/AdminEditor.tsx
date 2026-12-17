@@ -346,7 +346,7 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
                   <option value={1}>Red (1)</option>
                 </select>
               </div>
-              <TextField label="Question text" field="question_text" value={draft.question_text} onChange={changeText} multiline />
+              <TextField label="Question text" field="question_text" value={draft.question_text} onChange={changeText} rows={3} />
               <TextField label="Choice 1" field="choice1" value={draft.choice1} onChange={changeText} />
               <TextField label="Choice 2" field="choice2" value={draft.choice2} onChange={changeText} />
               <TextField label="Choice 3 (optional)" field="choice3" value={draft.choice3} onChange={changeText} />
@@ -361,9 +361,9 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
                   {[1, 2, 3, 4].map((number) => <option key={number} value={number}>Choice {number}</option>)}
                 </select>
               </div>
-              <TextField label="Explanation" field="explanation" value={draft.explanation} onChange={changeText} multiline />
-              <TextField label="Why it spreads" field="why_it_spreads" value={draft.why_it_spreads} onChange={changeText} multiline />
-              <TextField label="Sources" field="sources" value={draft.sources} onChange={changeText} multiline />
+              <TextField label="Explanation" field="explanation" value={draft.explanation} onChange={changeText} rows={20} />
+              <TextField label="Why it spreads" field="why_it_spreads" value={draft.why_it_spreads} onChange={changeText} rows={12} />
+              <TextField label="Sources" field="sources" value={draft.sources} onChange={changeText} rows={10} />
               <div className={styles.checkboxRow}>
                 <input id="is-active" type="checkbox" checked={draft.is_active} onChange={(event) => {
                   setDraft((current) => ({ ...current, is_active: event.target.checked }));
@@ -407,18 +407,18 @@ export default function AdminEditor({ subjects: initialSubjects, initialQuestion
   );
 }
 
-function TextField({ label, field, value, onChange, multiline = false }: {
+function TextField({ label, field, value, onChange, rows }: {
   label: string;
   field: keyof Draft;
   value: string;
   onChange: (field: keyof Draft, value: string) => void;
-  multiline?: boolean;
+  rows?: number;
 }) {
   return (
-    <div className={`${styles.field} ${multiline ? styles.wide : ""}`}>
+    <div className={`${styles.field} ${rows ? styles.wide : ""}`}>
       <label htmlFor={field}>{label}</label>
-      {multiline
-        ? <textarea id={field} value={value} rows={4} onChange={(event) => onChange(field, event.target.value)} />
+      {rows
+        ? <textarea id={field} value={value} rows={rows} onChange={(event) => onChange(field, event.target.value)} />
         : <input id={field} value={value} onChange={(event) => onChange(field, event.target.value)} />}
     </div>
   );

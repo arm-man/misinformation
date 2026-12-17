@@ -17,7 +17,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
   return <><PublicHeader /><main className={`${styles.main} ${feedbackStyles.main}`}>
     <div className={feedbackStyles.content}>
       <h1 className={`${styles.eyebrow} ${feedbackStyles.heading}`}>Your thoughts matter</h1>
-      <p className={`${styles.lead} ${feedbackStyles.intro}`}>Help us improve the examination. Share what worked, what could be clearer, or what topics you would like to see next.</p>
+      <p className={`${styles.lead} ${feedbackStyles.intro}`}>Help us improve the website. Share what worked, what could be better, or what topics you would like to see next.</p>
       <FeedbackForm isGuest={!student?.email} returnTo={returnTo} />
     </div>
   </main></>;
