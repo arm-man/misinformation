@@ -282,6 +282,13 @@ Expected errors:
 | `400` | `INVALID_FEEDBACK` | `message` is not a string or has fewer than five non-whitespace characters after trimming. |
 | `400` | `INVALID_EMAIL` | Supplied email is not a string, or is nonblank and malformed or exceeds 60 characters. |
 
+### Record an Ask AI click
+
+`POST /api/questions/{questionId}/ask-ai` accepts a JSON body such as `{ "provider": "Perplexity" }`.
+The provider must be ChatGPT, Gemini, Claude, Grok, or Perplexity. Copy sends no request.
+The server checks that the current Student completed an examination containing the Question.
+After inserting the informational log, the server emails the same message to `LOG_EMAIL_TO`. Logging and email delivery are best effort. The endpoint returns an empty 204 response.
+
 ### Submit question feedback
 
 ```http

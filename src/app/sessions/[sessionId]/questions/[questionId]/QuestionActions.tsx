@@ -23,6 +23,14 @@ export default function QuestionActions({ questionId, questionText, choices, sec
   }
 
   async function openProvider(name: string, url: string, canPrefill: boolean) {
+    // Keep the popup and clipboard operations in the original click event.
+    void fetch(`/api/questions/${questionId}/ask-ai`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ provider: name }),
+      keepalive: true,
+    }).catch(() => console.warn("Could not send the Ask AI click."));
+
     if (canPrefill) {
       window.open(`${url}?q=${encodeURIComponent(aiPrompt)}`, "_blank", "noopener,noreferrer");
       return;
